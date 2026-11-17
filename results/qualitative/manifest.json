@@ -1,0 +1,102 @@
+[
+  {
+    "index": 1,
+    "sample_id": "test_000059.png",
+    "file": "qualitative_01.png"
+  },
+  {
+    "index": 2,
+    "sample_id": "test_000069.png",
+    "file": "qualitative_02.png"
+  },
+  {
+    "index": 3,
+    "sample_id": "test_000073.png",
+    "file": "qualitative_03.png"
+  },
+  {
+    "index": 4,
+    "sample_id": "test_000189.png",
+    "file": "qualitative_04.png"
+  },
+  {
+    "index": 5,
+    "sample_id": "test_000203.png",
+    "file": "qualitative_05.png"
+  },
+  {
+    "index": 6,
+    "sample_id": "test_000221.png",
+    "file": "qualitative_06.png"
+  },
+  {
+    "index": 7,
+    "sample_id": "test_000241.png",
+    "file": "qualitative_07.png"
+  },
+  {
+    "index": 8,
+    "sample_id": "test_000302.png",
+    "file": "qualitative_08.png"
+  },
+  {
+    "index": 9,
+    "sample_id": "test_000475.png",
+    "file": "qualitative_09.png"
+  },
+  {
+    "index": 10,
+    "sample_id": "test_000521.png",
+    "file": "qualitative_10.png"
+  },
+  {
+    "index": 11,
+    "sample_id": "test_000585.png",
+    "file": "qualitative_11.png"
+  },
+  {
+    "index": 12,
+    "sample_id": "test_000904.png",
+    "file": "qualitative_12.png"
+  },
+  {
+    "index": 13,
+    "sample_id": "test_001177.png",
+    "file": "qualitative_13.png"
+  },
+  {
+    "index": 14,
+    "sample_id": "test_001275.png",
+    "file": "qualitative_14.png"
+  },
+  {
+    "index": 15,
+    "sample_id": "test_001388.png",
+    "file": "qualitative_15.png"
+  },
+  {
+    "index": 16,
+    "sample_id": "test_001531.png",
+    "file": "qualitative_16.png"
+  },
+  {
+    "index": 17,
+    "sample_id": "test_001686.png",
+    "file": "qualitative_17.png"
+  },
+  {
+    "index": 18,
+    "sample_id": "test_001695.png",
+    "file": "qualitative_18.png"
+  },
+  {
+    "index": 19,
+    "sample_id": "test_001697.png",
+    "file": "qualitative_19.png"
+  },
+  {
+    "index": 20,
+    "sample_id": "test_002034.png",
+    "file": "qualitative_20.png"
+  }
+]

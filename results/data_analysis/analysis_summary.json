@@ -1,0 +1,17 @@
+{
+  "split": "test",
+  "random_seed": 42,
+  "sample_count": 12,
+  "changed_region_mean_difference": 0.20755603909492493,
+  "background_mean_difference": 0.204778790473938,
+  "mean_absolute_brightness_shift": 0.1389742580552896,
+  "mean_background_high_difference_ratio": 0.5455821143007089,
+  "factor_analysis": {
+    "光照": "整体增益或色温变化会使非变化区域也产生较大的 D；亮度平移指标用于量化这一现象。",
+    "阴影": "云影和建筑阴影形成局部暗化，边缘与非变化区域高差分易造成 FP。",
+    "季节": "植被颜色和冠层变化在 RGB 差分中显著，但不一定对应建筑变化标注。",
+    "图像配准": "双时相边缘错位会产生成对亮暗边，容易在道路和建筑轮廓形成伪变化。",
+    "传感器噪声": "成像噪声和压缩伪影造成零散高差分像素，使小目标检测更困难。"
+  },
+  "conclusion": "D 仅反映表观差异，不能等同于真实语义变化；必须结合标注 Mask、空间结构和 Caption 进行分析。"
+}

@@ -1,0 +1,225 @@
+import json
+import os
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import streamlit as st
+from PIL import Image
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from evaluate import detection_metrics, sentence_bleu
+from visualization.inference import load_trained_model, predict_pair
+from visualization.visualization_utils import attention_heatmap, error_map, overlay_mask
+
+
+st.set_page_config(page_title="双时相遥感图像变化理解系统", page_icon=None, layout="wide")
+st.markdown(
+    """
+    <style>
+    .main {background: #f6f8fb;}
+    h1, h2, h3 {color: #16324f;}
+    [data-testid="stMetric"] {background: white; padding: 12px; border-radius: 10px;
+        border: 1px solid #dbe4ee; box-shadow: 0 2px 8px rgba(22,50,79,.05);}
+    .caption-box {background: white; border-left: 4px solid #2b6cb0; padding: 12px 16px;
+        border-radius: 6px; margin: 6px 0 12px 0; color: #243b53;}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+st.title("双时相遥感图像变化理解系统")
+st.caption("Change Detection + Change Captioning | Baseline 与 Improved Model 真实推理对比")
+
+
+@st.cache_resource
+def cached_model(checkpoint_path):
+    return load_trained_model(checkpoint_path)
+
+
+@st.cache_data
+def cached_records(data_root, split):
+    root = Path(data_root)
+    data = json.loads((root / "LevirCCcaptions.json").read_text(encoding="utf-8"))
+    records = [r for r in data["images"] if r["filename"].split("_")[0] == split]
+    return sorted(records, key=lambda r: r["filename"])
+
+
+def hex_color(value):
+    value = value.lstrip("#")
+    return tuple(int(value[i : i + 2], 16) for i in (0, 2, 4))
+
+
+with st.sidebar:
+    st.header("模型与输入设置")
+    data_root = st.text_input(
+        "LEVIR-MCI 数据目录",
+        os.environ.get("LEVIR_MCI_ROOT", str(PROJECT_ROOT.parent / "LEVIR-MCI-dataset")),
+    )
+    baseline_path = st.text_input(
+        "Baseline 权重", str(PROJECT_ROOT / "checkpoints" / "baseline_best.pth")
+    )
+    improved_path = st.text_input(
+        "Improved 权重", str(PROJECT_ROOT / "checkpoints" / "improved_best.pth")
+    )
+    selected_models = st.multiselect(
+        "同时显示的模型", ["baseline", "improved"], default=["baseline", "improved"]
+    )
+    threshold = st.slider("Mask 二值化阈值", 0.05, 0.95, 0.5, 0.05)
+    alpha = st.slider("Overlay 透明度", 0.0, 1.0, 0.45, 0.05)
+    color = hex_color(st.color_picker("变化区域颜色", "#EF4444"))
+    input_mode = st.radio("输入方式", ["数据集样本选择", "上传双时相图像"])
+
+records = None
+record = None
+image1 = image2 = ground_truth = None
+gt_caption = None
+sample_id = "Uploaded pair"
+
+if input_mode == "数据集样本选择":
+    try:
+        split = st.sidebar.selectbox("数据划分", ["test", "val", "train"])
+        records = cached_records(data_root, split)
+        filter_name = st.sidebar.selectbox(
+            "案例筛选", ["All Samples", "Only Correct Samples", "Only Failed Samples"]
+        )
+        prediction_file = PROJECT_ROOT / "results" / "predictions_improved.json"
+        if filter_name != "All Samples" and prediction_file.exists():
+            predictions = {
+                row["sample_id"]: row
+                for row in json.loads(prediction_file.read_text(encoding="utf-8"))
+            }
+            def is_correct(item):
+                row = predictions.get(item["filename"])
+                detection_correct = row is not None and (
+                    row["f1"] >= 0.5 or (row["gt_change_ratio"] == 0 and row["fp"] == 0)
+                )
+                return detection_correct and row["bleu1"] >= 0.5
+            records = [r for r in records if is_correct(r) == (filter_name == "Only Correct Samples")]
+        if not records:
+            st.warning("当前筛选条件下没有样本。")
+            st.stop()
+        if "sample_position" not in st.session_state:
+            st.session_state.sample_position = next(
+                (i for i, item in enumerate(records) if item.get("changeflag", 1) == 1), 0
+            )
+        st.session_state.sample_position %= len(records)
+        ids = [r["filename"] for r in records]
+        selected_id = st.sidebar.selectbox(
+            "Sample ID", ids, index=st.session_state.sample_position
+        )
+        st.session_state.sample_position = ids.index(selected_id)
+        previous, next_column = st.sidebar.columns(2)
+        if previous.button("Previous", use_container_width=True):
+            st.session_state.sample_position = (st.session_state.sample_position - 1) % len(records)
+            st.rerun()
+        if next_column.button("Next", use_container_width=True):
+            st.session_state.sample_position = (st.session_state.sample_position + 1) % len(records)
+            st.rerun()
+        record = records[st.session_state.sample_position]
+        sample_id = record["filename"]
+        image_root = Path(data_root) / "images" / split
+        image1 = Image.open(image_root / "A" / sample_id).convert("RGB")
+        image2 = Image.open(image_root / "B" / sample_id).convert("RGB")
+        ground_truth = Image.open(image_root / "label" / sample_id).convert("L")
+        gt_caption = record["sentences"][0]["raw"]
+    except (FileNotFoundError, json.JSONDecodeError) as error:
+        st.error(f"数据加载失败：{error}")
+        st.stop()
+else:
+    upload1 = st.sidebar.file_uploader("Upload Image T1", type=["png", "jpg", "jpeg", "tif", "tiff"])
+    upload2 = st.sidebar.file_uploader("Upload Image T2", type=["png", "jpg", "jpeg", "tif", "tiff"])
+    if upload1 is None or upload2 is None:
+        st.info("请在左侧上传同一区域的 T1、T2 图像。")
+        st.stop()
+    image1 = Image.open(upload1).convert("RGB")
+    image2 = Image.open(upload2).convert("RGB")
+
+if not selected_models:
+    st.warning("请至少选择一个模型。")
+    st.stop()
+
+st.subheader(f"输入样本：{sample_id}")
+columns = st.columns(4)
+columns[0].image(image1, caption="Image T1", use_container_width=True)
+columns[1].image(image2, caption="Image T2", use_container_width=True)
+if ground_truth is not None:
+    columns[2].image(ground_truth, caption="Ground Truth Mask", use_container_width=True)
+    columns[3].image(
+        np.abs(np.asarray(image1, dtype=np.float32) - np.asarray(image2, dtype=np.float32)).mean(axis=2) / 255.0,
+        caption="D = |I1 - I2|", use_container_width=True,
+    )
+    st.markdown(f'<div class="caption-box"><b>Ground Truth Caption</b><br>{gt_caption}</div>', unsafe_allow_html=True)
+else:
+    columns[2].info("上传模式无 GT Mask")
+    columns[3].info("指标需 GT 才能计算")
+
+results = {}
+for model_name in selected_models:
+    checkpoint_path = baseline_path if model_name == "baseline" else improved_path
+    if not Path(checkpoint_path).exists():
+        st.error(f"权重不存在：{checkpoint_path}")
+        continue
+    try:
+        with st.spinner(f"正在运行 {model_name} 模型推理..."):
+            model, vocab, config, device = cached_model(checkpoint_path)
+            results[model_name] = predict_pair(
+                model, vocab, config, device, image1, image2, threshold
+            )
+    except Exception as error:
+        st.error(f"{model_name} 推理失败：{error}")
+
+for model_name, result in results.items():
+    st.divider()
+    st.subheader("Baseline" if model_name == "baseline" else "Improved Model")
+    st.markdown(
+        f'<div class="caption-box"><b>Predicted Caption</b><br>{result["caption"] or "[空描述]"}</div>',
+        unsafe_allow_html=True,
+    )
+    display_columns = st.columns(4)
+    display_columns[0].image(
+        result["mask"].astype(np.uint8) * 255, caption="Predicted Mask", use_container_width=True
+    )
+    display_columns[1].image(
+        overlay_mask(image2, result["mask"], color=color, alpha=alpha),
+        caption="Change Overlay", use_container_width=True,
+    )
+    metric_values = None
+    if ground_truth is not None:
+        errors, counts = error_map(image2, ground_truth, result["mask"])
+        display_columns[2].image(errors, caption="TP 绿 / FP 红 / FN 蓝", use_container_width=True)
+        metric_values = detection_metrics(counts["tp"], counts["fp"], counts["fn"])
+        metric_values["bleu1"] = sentence_bleu([s["raw"] for s in record["sentences"]], result["caption"], 1)
+        metric_values["bleu4"] = sentence_bleu([s["raw"] for s in record["sentences"]], result["caption"], 4)
+        result["metrics"] = metric_values
+    else:
+        display_columns[2].info("无 GT，无法生成错误像素图")
+    if result["attention"] is not None:
+        display_columns[3].image(
+            attention_heatmap(image2, result["attention"]),
+            caption="Spatial Attention Heatmap", use_container_width=True,
+        )
+    else:
+        display_columns[3].info("Baseline 无 Attention 模块")
+    if metric_values is not None:
+        labels = ["Precision", "Recall", "F1", "IoU", "BLEU-1", "BLEU-4"]
+        keys = ["precision", "recall", "f1", "iou", "bleu1", "bleu4"]
+        for start in (0, 3):
+            metric_columns = st.columns(3)
+            for column, label, key in zip(
+                metric_columns, labels[start : start + 3], keys[start : start + 3]
+            ):
+                column.metric(label, f"{metric_values[key]:.4f}")
+
+if len(results) > 1 and all("metrics" in result for result in results.values()):
+    st.divider()
+    st.subheader("Baseline 与 Improved Model 指标对比")
+    table = []
+    for model_name, result in results.items():
+        table.append({"Model": model_name, **result["metrics"], "Caption": result["caption"]})
+    st.dataframe(pd.DataFrame(table).set_index("Model"), use_container_width=True)
+
+st.caption("系统直接调用 checkpoints 中的模型完成推理；没有使用预生成的演示 Mask 或 Caption。")

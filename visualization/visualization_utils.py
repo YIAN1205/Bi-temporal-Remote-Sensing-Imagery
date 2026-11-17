@@ -1,0 +1,81 @@
+import numpy as np
+from matplotlib import colormaps
+from PIL import Image
+
+
+def as_rgb(image):
+    if isinstance(image, Image.Image):
+        array = np.asarray(image.convert("RGB"), dtype=np.float32) / 255.0
+    else:
+        array = np.asarray(image, dtype=np.float32)
+        if array.ndim == 3 and array.shape[0] in (1, 3) and array.shape[-1] not in (1, 3):
+            array = array.transpose(1, 2, 0)
+        if array.max(initial=0) > 1.0:
+            array = array / 255.0
+        if array.shape[-1] == 1:
+            array = np.repeat(array, 3, axis=-1)
+    return np.clip(array[..., :3], 0, 1)
+
+
+def as_mask(mask, threshold=0.5):
+    if isinstance(mask, Image.Image):
+        array = np.asarray(mask.convert("L"), dtype=np.float32) / 255.0
+    else:
+        array = np.asarray(mask).squeeze().astype(np.float32)
+        if array.max(initial=0) > 1.0:
+            array /= 255.0
+    return array >= threshold
+
+
+def overlay_mask(image, mask, color=(239, 68, 68), alpha=0.45, threshold=0.5):
+    base = as_rgb(image)
+    binary = as_mask(mask, threshold)
+    if binary.shape != base.shape[:2]:
+        binary = np.asarray(
+            Image.fromarray(binary.astype(np.uint8) * 255).resize(
+                (base.shape[1], base.shape[0]), Image.Resampling.NEAREST
+            )
+        ) > 127
+    rgb = np.asarray(color, dtype=np.float32)
+    if rgb.max(initial=0) > 1.0:
+        rgb /= 255.0
+    result = base.copy()
+    result[binary] = (1.0 - alpha) * base[binary] + alpha * rgb
+    return np.clip(result, 0, 1)
+
+
+def error_map(image, ground_truth, prediction, alpha=0.55):
+    base = as_rgb(image)
+    gt = as_mask(ground_truth)
+    pred = as_mask(prediction)
+    size = (base.shape[1], base.shape[0])
+    if gt.shape != base.shape[:2]:
+        gt = np.asarray(Image.fromarray(gt.astype(np.uint8) * 255).resize(size, Image.Resampling.NEAREST)) > 127
+    if pred.shape != base.shape[:2]:
+        pred = np.asarray(Image.fromarray(pred.astype(np.uint8) * 255).resize(size, Image.Resampling.NEAREST)) > 127
+    colors = np.zeros((*gt.shape, 3), dtype=np.float32)
+    tp = gt & pred
+    fp = ~gt & pred
+    fn = gt & ~pred
+    colors[tp] = (0.1, 0.85, 0.25)  # TP：绿色
+    colors[fp] = (0.95, 0.1, 0.1)   # FP：红色
+    colors[fn] = (0.1, 0.35, 1.0)   # FN：蓝色
+    selected = tp | fp | fn
+    result = base.copy()
+    result[selected] = (1 - alpha) * base[selected] + alpha * colors[selected]
+    return np.clip(result, 0, 1), {"tp": int(tp.sum()), "fp": int(fp.sum()), "fn": int(fn.sum())}
+
+
+def attention_heatmap(image, attention, alpha=0.5):
+    base = as_rgb(image)
+    attention = np.asarray(attention).squeeze().astype(np.float32)
+    attention -= attention.min(initial=0)
+    attention /= attention.max(initial=0) + 1e-8
+    heat = colormaps["jet"](attention)[..., :3]
+    if heat.shape[:2] != base.shape[:2]:
+        heat = np.asarray(
+            Image.fromarray((heat * 255).astype(np.uint8)).resize(
+                (base.shape[1], base.shape[0]), Image.Resampling.BILINEAR
+            ), dtype=np.float32
+        ) / 255.0
+    return np.clip((1 - alpha) * base + alpha * heat, 0, 1)

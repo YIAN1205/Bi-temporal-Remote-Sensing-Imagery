@@ -1,0 +1,144 @@
+{
+  "detection_failures": [
+    {
+      "sample_id": "test_000299.png",
+      "caption": "a building is built in the open space",
+      "references": [
+        "a circular road appears surrounding the grassland .",
+        "the pond dried up and exposed the riverbed .",
+        "the lake is dried up .",
+        "the lake dried up .",
+        "the widow turns into bareland ."
+      ],
+      "tp": 0,
+      "fp": 792,
+      "fn": 3,
+      "bleu1": 0.375,
+      "bleu4": 0.12223075560872526,
+      "gt_change_ratio": 0.000732421875,
+      "pred_change_ratio": 0.193359375,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "iou": 0.0,
+      "reason": "多检/伪变化：阴影、季节色差或配准边缘被误判为变化。"
+    },
+    {
+      "sample_id": "test_002061.png",
+      "caption": "a road is built on the bareland and some houses are built on the bareland",
+      "references": [
+        "there is no difference .",
+        "the two scenes seem identical .",
+        "the scene is the same as before .",
+        "no change has occurred .",
+        "almost nothing has changed ."
+      ],
+      "tp": 0,
+      "fp": 564,
+      "fn": 0,
+      "bleu1": 0.2,
+      "bleu4": 0.05816635421147516,
+      "gt_change_ratio": 0.0,
+      "pred_change_ratio": 0.1376953125,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "iou": 0.0,
+      "reason": "多检/伪变化：阴影、季节色差或配准边缘被误判为变化。"
+    },
+    {
+      "sample_id": "test_001637.png",
+      "caption": "a road is built in the middle and some houses are built on the bareland",
+      "references": [
+        "some buildings on the upper right disappear .",
+        "some buildings disappear and some appear .",
+        "a row of houses is built along the road .",
+        "some houses are built near the other houses .",
+        "some houses have been removed and some are built ."
+      ],
+      "tp": 0,
+      "fp": 306,
+      "fn": 238,
+      "bleu1": 0.6666666666666666,
+      "bleu4": 0.2460137257692754,
+      "gt_change_ratio": 0.05810546875,
+      "pred_change_ratio": 0.07470703125,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "iou": 0.0,
+      "reason": "定位/边界错误：预测变化与 GT 空间错位，建筑轮廓和配准误差导致 FP、FN。"
+    }
+  ],
+  "caption_failures": [
+    {
+      "sample_id": "test_001468.png",
+      "caption": "the two scenes seem identical",
+      "references": [
+        "the wasteland on the lower-left is developed into a road and houses on both sides of the road .",
+        "more houses along the new branch of the road appear on the bare ground .",
+        "a road with many houses appears on the bottom side of the scene .",
+        "a road with houses on both sides is built at the bottom .",
+        "a road connected with the original road and some houses are constructed in the clearing ."
+      ],
+      "tp": 483,
+      "fp": 50,
+      "fn": 295,
+      "bleu1": 0.04037930359893108,
+      "bleu4": 0.036271124553254264,
+      "gt_change_ratio": 0.18994140625,
+      "pred_change_ratio": 0.130126953125,
+      "precision": 0.9061913696060038,
+      "recall": 0.6208226221079691,
+      "f1": 0.736842105263158,
+      "iou": 0.5833333333333334,
+      "reason": "Detection 较好但 Caption 错误：空间定位与语言语义对齐不足。"
+    },
+    {
+      "sample_id": "test_000572.png",
+      "caption": "the two scenes seem identical",
+      "references": [
+        "a house appears at the bottom right corner and many plants disappear .",
+        "trees above and below are removed and a building appears in the bottom .",
+        "some plants are removed and a house is built in the corner of the scene .",
+        "a small house appears at the bottom of the scene and almost all the trees have been removed .",
+        "the vegetation quantity decreases much and part of the building appears in the field ."
+      ],
+      "tp": 15,
+      "fp": 0,
+      "fn": 1,
+      "bleu1": 0.04037930359893108,
+      "bleu4": 0.036271124553254264,
+      "gt_change_ratio": 0.00390625,
+      "pred_change_ratio": 0.003662109375,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.967741935483871,
+      "iou": 0.9375,
+      "reason": "Detection 较好但 Caption 错误：空间定位与语言语义对齐不足。"
+    },
+    {
+      "sample_id": "test_001469.png",
+      "caption": "the two scenes seem identical",
+      "references": [
+        "two rows of buildings and a road connecting the original road appear on the wasteland on the upper left .",
+        "more houses and roads appear at the edge of the residential area .",
+        "a road with many houses appears on the left side of the scene .",
+        "a road with rows of houses on both sides is built on the left .",
+        "a row of trees are removed and two roads and some houses have appeared ."
+      ],
+      "tp": 722,
+      "fp": 54,
+      "fn": 549,
+      "bleu1": 0.08075860719786215,
+      "bleu4": 0.04313387938787985,
+      "gt_change_ratio": 0.310302734375,
+      "pred_change_ratio": 0.189453125,
+      "precision": 0.9304123711340206,
+      "recall": 0.5680566483084186,
+      "f1": 0.7054225696140695,
+      "iou": 0.5449056603773584,
+      "reason": "Detection 较好但 Caption 错误：空间定位与语言语义对齐不足。"
+    }
+  ]
+}

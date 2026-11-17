@@ -1,0 +1,24 @@
+model_name: baseline
+seed: 42
+dataset:
+  image_size: 64
+  max_length: 30
+  min_word_freq: 1
+  max_train_samples: null
+  max_val_samples: null
+model:
+  base_channels: 8
+  embed_dim: 96
+  hidden_dim: 192
+  max_length: 30
+training:
+  epochs: 8
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  loss_lambda: 1.0
+  threshold: 0.5
+  num_workers: 0
+  num_threads: 8
+evaluation:
+  max_test_samples: null
