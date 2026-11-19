@@ -57,7 +57,7 @@ with st.sidebar:
     st.header("模型与输入设置")
     data_root = st.text_input(
         "LEVIR-MCI 数据目录",
-        os.environ.get("LEVIR_MCI_ROOT", str(PROJECT_ROOT.parent / "LEVIR-MCI-dataset")),
+        os.environ.get("LEVIR_MCI_ROOT", str(PROJECT_ROOT / "LEVIR-MCI-dataset")),
     )
     baseline_path = st.text_input(
         "Baseline 权重", str(PROJECT_ROOT / "checkpoints" / "baseline_best.pth")

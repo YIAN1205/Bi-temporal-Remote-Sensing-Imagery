@@ -19,8 +19,9 @@ class AbsoluteDifferenceFusion(nn.Module):
 
 
 class DirectionalAttentionFusion(nn.Module):
-    """方向特征 [F1,F2,F2-F1,|F2-F1|] 与空间注意力 A⊙F。
+    """方向特征 [F1,F2,F2-F1,|F2-F1|] 与残差空间注意力 F + A⊙F。
 
+    注意力采用残差形式，保留原始特征直通路径，避免纯乘性门控压暗特征。
     use_direction / use_attention 仅用于消融实验，默认同时启用即完整改进模型。
     """
 
@@ -57,4 +58,5 @@ class DirectionalAttentionFusion(nn.Module):
         if not self.use_attention:
             return feature, None
         attention = self.attention(feature)
-        return attention * feature, attention
+        # 残差注意力：F' = F + A⊙F，恒等直通 + 注意力增强
+        return feature + attention * feature, attention

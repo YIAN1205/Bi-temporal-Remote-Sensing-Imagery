@@ -50,7 +50,7 @@ def plot_history(history, output_path):
     plt.close(fig)
 
 
-def train_one_epoch(model, loader, optimizer, device, loss_lambda):
+def train_one_epoch(model, loader, optimizer, device, loss_lambda, detection_loss_type="bce_dice"):
     model.train()
     totals = np.zeros(4, dtype=np.float64)
     for batch in tqdm(loader, desc="Training", leave=False):
@@ -62,7 +62,9 @@ def train_one_epoch(model, loader, optimizer, device, loss_lambda):
         }
         optimizer.zero_grad(set_to_none=True)
         outputs = model(image1, image2, caption_ids=model_batch["caption_ids"])
-        loss, detection_loss, caption_loss = multitask_loss(outputs, model_batch, loss_lambda)
+        loss, detection_loss, caption_loss = multitask_loss(
+            outputs, model_batch, loss_lambda, detection_loss_type
+        )
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=5.0)
         optimizer.step()
@@ -192,8 +194,14 @@ def main():
     )
     for epoch in range(start_epoch, config["training"]["epochs"] + 1):
         started = time.perf_counter()
+        detection_loss_type = config["training"].get("detection_loss", "bce_dice")
         train_metrics = train_one_epoch(
-            model, train_loader, optimizer, device, config["training"]["loss_lambda"]
+            model,
+            train_loader,
+            optimizer,
+            device,
+            config["training"]["loss_lambda"],
+            detection_loss_type,
         )
         val_metrics, _ = run_evaluation(
             model,
@@ -202,6 +210,7 @@ def main():
             device,
             threshold=config["training"]["threshold"],
             loss_lambda=config["training"]["loss_lambda"],
+            detection_loss_type=detection_loss_type,
             description=f"Validation {epoch}",
         )
         row = {

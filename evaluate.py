@@ -16,10 +16,37 @@ def dice_loss(logits, targets, epsilon=1.0):
     return (1.0 - (2.0 * intersection + epsilon) / (denominator + epsilon)).mean()
 
 
-def multitask_loss(outputs, batch, loss_lambda=1.0):
-    bce = F.binary_cross_entropy_with_logits(outputs["mask_logits"], batch["mask"])
-    dice = dice_loss(outputs["mask_logits"], batch["mask"])
-    detection_loss = bce + dice
+def focal_loss(logits, targets, alpha=0.75, gamma=2.0):
+    """Focal Loss：抑制易分背景像素，聚焦难分的小变化区域。"""
+    bce = F.binary_cross_entropy_with_logits(logits, targets, reduction="none")
+    pt = torch.exp(-bce)
+    return (alpha * (1.0 - pt) ** gamma * bce).mean()
+
+
+def tversky_loss(logits, targets, alpha=0.7, beta=0.3, epsilon=1.0):
+    """Tversky Loss：alpha 控制 FP 惩罚、beta 控制 FN 惩罚，alpha>beta 偏 precision。"""
+    probabilities = torch.sigmoid(logits)
+    tp = (probabilities * targets).sum(dim=(1, 2, 3))
+    fp = (probabilities * (1.0 - targets)).sum(dim=(1, 2, 3))
+    fn = ((1.0 - probabilities) * targets).sum(dim=(1, 2, 3))
+    return (1.0 - (tp + epsilon) / (tp + alpha * fp + beta * fn + epsilon)).mean()
+
+
+def multitask_loss(outputs, batch, loss_lambda=1.0, detection_loss_type="bce_dice"):
+    mask_logits = outputs["mask_logits"]
+    mask = batch["mask"]
+    if detection_loss_type == "focal_dice":
+        detection_loss = focal_loss(mask_logits, mask) + dice_loss(mask_logits, mask)
+    elif detection_loss_type == "focal_dice_025":
+        detection_loss = focal_loss(mask_logits, mask, alpha=0.25) + dice_loss(mask_logits, mask)
+    elif detection_loss_type == "bce_tversky":
+        detection_loss = F.binary_cross_entropy_with_logits(mask_logits, mask) + tversky_loss(
+            mask_logits, mask
+        )
+    else:
+        detection_loss = F.binary_cross_entropy_with_logits(mask_logits, mask) + dice_loss(
+            mask_logits, mask
+        )
     targets = batch["caption_ids"][:, 1:]
     caption_loss = F.cross_entropy(
         outputs["caption_logits"].reshape(-1, outputs["caption_logits"].shape[-1]),
@@ -84,6 +111,7 @@ def run_evaluation(
     device,
     threshold=0.5,
     loss_lambda=1.0,
+    detection_loss_type="bce_dice",
     description="Validation",
     show_progress=True,
     mask_dir=None,
@@ -106,7 +134,9 @@ def run_evaluation(
             "caption_ids": caption_ids,
         }
         outputs = model(image1, image2, caption_ids=caption_ids)
-        loss, detection_loss, caption_loss = multitask_loss(outputs, model_batch, loss_lambda)
+        loss, detection_loss, caption_loss = multitask_loss(
+            outputs, model_batch, loss_lambda, detection_loss_type
+        )
         generated = model.captioner.greedy_search(
             outputs["visual"], vocab.start_id, vocab.end_id, model.max_length
         )

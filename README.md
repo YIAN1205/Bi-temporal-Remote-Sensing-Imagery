@@ -94,7 +94,7 @@ python ablation.py
 streamlit run visualization/app.py
 ```
 
-数据目录默认取项目同级目录 `../LEVIR-MCI-dataset`，也可设置环境变量 `LEVIR_MCI_ROOT` 或在左侧直接修改。权重默认使用项目内 `checkpoints/`。
+数据目录默认取项目内目录 `LEVIR-MCI-dataset`，也可设置环境变量 `LEVIR_MCI_ROOT` 或在左侧直接修改。权重默认使用项目内 `checkpoints/`。
 
 在左侧填写数据目录与两个 checkpoint 路径。系统支持：
 

@@ -1,6 +1,6 @@
 from torch import nn
 
-from .captioner import GRUCaptioner
+from .captioner import GRUCaptioner, MultiScaleGRUCaptioner
 from .detector import DetectionDecoder
 from .encoder import SharedEncoder
 from .fusion import DirectionalAttentionFusion
@@ -20,9 +20,11 @@ class ImprovedMultiTaskModel(nn.Module):
         use_direction=True,
         use_attention=True,
         use_guidance=True,
+        use_multiscale=False,
     ):
         super().__init__()
         self.max_length = max_length
+        self.use_multiscale = use_multiscale
         self.encoder = SharedEncoder(base_channels=base_channels)
         channels = self.encoder.channels
         self.fusions = nn.ModuleList(
@@ -32,14 +34,23 @@ class ImprovedMultiTaskModel(nn.Module):
             ]
         )
         self.detector = DetectionDecoder(channels)
-        self.captioner = GRUCaptioner(
-            channels[-1],
-            vocab_size,
-            embed_dim,
-            hidden_dim,
-            mask_guided=use_guidance,
-            guidance_strength=guidance_strength,
-        )
+        if use_multiscale:
+            self.captioner = MultiScaleGRUCaptioner(
+                channels,
+                vocab_size,
+                embed_dim,
+                hidden_dim,
+                mask_guided=use_guidance,
+            )
+        else:
+            self.captioner = GRUCaptioner(
+                channels[-1],
+                vocab_size,
+                embed_dim,
+                hidden_dim,
+                mask_guided=use_guidance,
+                guidance_strength=guidance_strength,
+            )
 
     def forward(self, image1, image2, caption_ids=None, greedy=False):
         features1 = self.encoder(image1)
@@ -51,7 +62,10 @@ class ImprovedMultiTaskModel(nn.Module):
             fused.append(feature)
             attentions.append(attention)
         mask_logits = self.detector(fused)
-        visual = self.captioner.pool_visual(fused[-1], mask_logits)
+        if self.use_multiscale:
+            visual = self.captioner.build_tokens(fused, mask_logits)
+        else:
+            visual = self.captioner.pool_visual(fused[-1], mask_logits)
         outputs = {
             "mask_logits": mask_logits,
             "visual": visual,

@@ -1,0 +1,21 @@
+{
+  "loss": 1.7244128105614456,
+  "detection_loss": 0.40868057654335316,
+  "caption_loss": 1.315732229939392,
+  "bleu1": 0.7566673914320008,
+  "bleu4": 0.5789490299280561,
+  "samples": 1929,
+  "precision": 0.7554910210147108,
+  "recall": 0.7272556612546223,
+  "f1": 0.741104503729628,
+  "iou": 0.588694221184553,
+  "model": "improved",
+  "tag": "improved_v6",
+  "split": "test",
+  "checkpoint": "checkpoints\\improved_v6_best.pth",
+  "epoch": 7,
+  "parameters": 681238,
+  "evaluation_seconds": 63.074247899999136,
+  "image_size": 64,
+  "device": "cpu"
+}
