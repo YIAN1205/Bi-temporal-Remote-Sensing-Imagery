@@ -21,10 +21,12 @@ class ImprovedMultiTaskModel(nn.Module):
         use_attention=True,
         use_guidance=True,
         use_multiscale=False,
+        use_deep_supervision=False,
     ):
         super().__init__()
         self.max_length = max_length
         self.use_multiscale = use_multiscale
+        self.use_deep_supervision = use_deep_supervision
         self.encoder = SharedEncoder(base_channels=base_channels)
         channels = self.encoder.channels
         self.fusions = nn.ModuleList(
@@ -33,7 +35,7 @@ class ImprovedMultiTaskModel(nn.Module):
                 for c in channels
             ]
         )
-        self.detector = DetectionDecoder(channels)
+        self.detector = DetectionDecoder(channels, deep_supervision=use_deep_supervision)
         if use_multiscale:
             self.captioner = MultiScaleGRUCaptioner(
                 channels,
@@ -61,13 +63,18 @@ class ImprovedMultiTaskModel(nn.Module):
             feature, attention = fusion(feature1, feature2)
             fused.append(feature)
             attentions.append(attention)
-        mask_logits = self.detector(fused)
+        detection = self.detector(fused)
+        if isinstance(detection, tuple):
+            mask_logits, aux_logits = detection
+        else:
+            mask_logits, aux_logits = detection, []
         if self.use_multiscale:
             visual = self.captioner.build_tokens(fused, mask_logits)
         else:
             visual = self.captioner.pool_visual(fused[-1], mask_logits)
         outputs = {
             "mask_logits": mask_logits,
+            "aux_logits": aux_logits,
             "visual": visual,
             "attention": attentions[-1],
         }

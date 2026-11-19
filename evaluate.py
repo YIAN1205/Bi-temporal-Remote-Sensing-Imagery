@@ -32,7 +32,14 @@ def tversky_loss(logits, targets, alpha=0.7, beta=0.3, epsilon=1.0):
     return (1.0 - (tp + epsilon) / (tp + alpha * fp + beta * fn + epsilon)).mean()
 
 
-def multitask_loss(outputs, batch, loss_lambda=1.0, detection_loss_type="bce_dice"):
+def multitask_loss(
+    outputs,
+    batch,
+    loss_lambda=1.0,
+    detection_loss_type="bce_dice",
+    aux_weights=(),
+    aux_target="downsample",
+):
     mask_logits = outputs["mask_logits"]
     mask = batch["mask"]
     if detection_loss_type == "focal_dice":
@@ -46,6 +53,20 @@ def multitask_loss(outputs, batch, loss_lambda=1.0, detection_loss_type="bce_dic
     else:
         detection_loss = F.binary_cross_entropy_with_logits(mask_logits, mask) + dice_loss(
             mask_logits, mask
+        )
+    # 多尺度辅助监督：aux_target=downsample 时把 GT 下采样到辅助尺度；
+    # aux_target=input 时把辅助预测上采样回原分辨率，避免小目标在低分辨率 GT 中被抹掉
+    for aux_logits, weight in zip(outputs.get("aux_logits", []), aux_weights):
+        if aux_target == "input":
+            aux_logits = F.interpolate(
+                aux_logits, size=mask.shape[-2:], mode="bilinear", align_corners=False
+            )
+            aux_target_mask = mask
+        else:
+            aux_target_mask = F.interpolate(mask, size=aux_logits.shape[-2:], mode="nearest")
+        detection_loss = detection_loss + weight * (
+            F.binary_cross_entropy_with_logits(aux_logits, aux_target_mask)
+            + dice_loss(aux_logits, aux_target_mask)
         )
     targets = batch["caption_ids"][:, 1:]
     caption_loss = F.cross_entropy(
@@ -112,6 +133,8 @@ def run_evaluation(
     threshold=0.5,
     loss_lambda=1.0,
     detection_loss_type="bce_dice",
+    aux_weights=(),
+    aux_target="downsample",
     description="Validation",
     show_progress=True,
     mask_dir=None,
@@ -135,7 +158,7 @@ def run_evaluation(
         }
         outputs = model(image1, image2, caption_ids=caption_ids)
         loss, detection_loss, caption_loss = multitask_loss(
-            outputs, model_batch, loss_lambda, detection_loss_type
+            outputs, model_batch, loss_lambda, detection_loss_type, aux_weights, aux_target
         )
         generated = model.captioner.greedy_search(
             outputs["visual"], vocab.start_id, vocab.end_id, model.max_length

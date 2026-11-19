@@ -49,6 +49,29 @@ Baseline 使用共享 CNN Encoder、`F=|F1-F2|`、带 Skip Connection 的检测 
 
 两个任务联合优化：`L = LCD + λLCC`，其中检测损失为 BCE + Dice，描述损失为忽略 PAD 的交叉熵。训练采用 Teacher Forcing，生成采用 Greedy Search。每轮记录 Training/Validation Loss、IoU、F1、BLEU-1 和 BLEU-4，保存最佳/最后权重与曲线。
 
+### 多版本改进（v2 + 多尺度辅助 Mask 深监督）
+
+在 v2（方向特征 + 软 Mask 引导，无注意力、无多尺度 Caption）基础上，Decoder 增加 32×32 与 16×16 两个辅助 Mask Head，训练时按 0.4/0.2 加权做 BCE+Dice 深监督；辅助头只在训练期使用，推理仍只用主输出，不增加推理开销。
+
+```bash
+# 辅助监督：GT 下采样到辅助尺度
+python train.py --config configs/improved_v2_ds.yaml --data-root <DATA_ROOT>
+# 辅助监督：辅助预测上采样回 64×64，避免小目标在低分辨率 GT 中被抹掉（推荐）
+python train.py --config configs/improved_v2_ds_up.yaml --data-root <DATA_ROOT>
+python test.py --checkpoint checkpoints/improved_v2_ds_up_best.pth --data-root <DATA_ROOT> --split test
+```
+
+完整测试集（1,929 对）结果：
+
+| 版本 | 关键配置 | F1 | IoU | BLEU-1 | BLEU-4 |
+|---|---|---:|---:|---:|---:|
+| v2 | 方向 + 引导，无注意力 | 0.7498 | 0.5998 | 0.7504 | 0.5816 |
+| v2_ds | v2 + 深监督（GT 下采样） | 0.7482 | 0.5977 | 0.7550 | 0.5930 |
+| v2_ds_up | v2 + 深监督（预测上采样） | 0.7560 | 0.6077 | 0.7645 | 0.6201 |
+| v9 | 注意力 + 多尺度 Caption | 0.7610 | 0.6142 | 0.7857 | 0.6128 |
+
+深监督把 v2 的 F1/IoU 提升约 0.006/0.008，并取得四者中最高的 BLEU-4；但检测仍略低于 v9。
+
 断点续训：
 
 ```bash
@@ -135,7 +158,7 @@ StudentID_Name_CVProject/
 │   ├── app.py
 │   ├── inference.py
 │   └── visualization_utils.py
-├── configs/{baseline.yaml,improved.yaml,ablation_*.yaml}
+├── configs/{baseline.yaml,improved.yaml,improved_v*.yaml,ablation_*.yaml}
 ├── checkpoints/
 ├── results/
 │   ├── curves/

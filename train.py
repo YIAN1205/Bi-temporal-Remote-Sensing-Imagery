@@ -50,7 +50,16 @@ def plot_history(history, output_path):
     plt.close(fig)
 
 
-def train_one_epoch(model, loader, optimizer, device, loss_lambda, detection_loss_type="bce_dice"):
+def train_one_epoch(
+    model,
+    loader,
+    optimizer,
+    device,
+    loss_lambda,
+    detection_loss_type="bce_dice",
+    aux_weights=(),
+    aux_target="downsample",
+):
     model.train()
     totals = np.zeros(4, dtype=np.float64)
     for batch in tqdm(loader, desc="Training", leave=False):
@@ -63,7 +72,7 @@ def train_one_epoch(model, loader, optimizer, device, loss_lambda, detection_los
         optimizer.zero_grad(set_to_none=True)
         outputs = model(image1, image2, caption_ids=model_batch["caption_ids"])
         loss, detection_loss, caption_loss = multitask_loss(
-            outputs, model_batch, loss_lambda, detection_loss_type
+            outputs, model_batch, loss_lambda, detection_loss_type, aux_weights, aux_target
         )
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=5.0)
@@ -195,6 +204,8 @@ def main():
     for epoch in range(start_epoch, config["training"]["epochs"] + 1):
         started = time.perf_counter()
         detection_loss_type = config["training"].get("detection_loss", "bce_dice")
+        aux_weights = config["training"].get("aux_weights", [])
+        aux_target = config["training"].get("aux_target", "downsample")
         train_metrics = train_one_epoch(
             model,
             train_loader,
@@ -202,6 +213,8 @@ def main():
             device,
             config["training"]["loss_lambda"],
             detection_loss_type,
+            aux_weights,
+            aux_target,
         )
         val_metrics, _ = run_evaluation(
             model,
@@ -211,6 +224,8 @@ def main():
             threshold=config["training"]["threshold"],
             loss_lambda=config["training"]["loss_lambda"],
             detection_loss_type=detection_loss_type,
+            aux_weights=aux_weights,
+            aux_target=aux_target,
             description=f"Validation {epoch}",
         )
         row = {

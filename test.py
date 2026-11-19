@@ -44,6 +44,8 @@ def evaluate_checkpoint(checkpoint_path, data_root, split, max_samples, output_d
         threshold=config["training"]["threshold"],
         loss_lambda=config["training"]["loss_lambda"],
         detection_loss_type=config["training"].get("detection_loss", "bce_dice"),
+        aux_weights=config["training"].get("aux_weights", []),
+        aux_target=config["training"].get("aux_target", "downsample"),
         description=f"Test {model_name}",
         mask_dir=mask_dir,
     )
