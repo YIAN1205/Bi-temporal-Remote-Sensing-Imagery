@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 from PIL import Image
 from torch.utils.data import DataLoader, Dataset
 
@@ -90,6 +91,8 @@ class ChangeDataset(Dataset):
         max_samples=None,
         seed=42,
         training=False,
+        mask_mode="binary",
+        augment=False,
     ):
         self.root = Path(root)
         self.split = split
@@ -97,6 +100,12 @@ class ChangeDataset(Dataset):
         self.max_length = int(max_length)
         self.vocab = vocab
         self.training = training
+        # 在线数据增强：翻转 / 90° 旋转 / 随机缩放裁剪 / 两时相独立光度抖动
+        self.augment = bool(augment) and bool(training)
+        # binary：变化区域统一为 1；multiclass：0=未变化、1=道路(128)、2=建筑(255)
+        if mask_mode not in ("binary", "multiclass"):
+            raise ValueError(f"未知 mask_mode：{mask_mode}")
+        self.mask_mode = mask_mode
         annotation_path = self.root / "LevirCCcaptions.json"
         if not annotation_path.exists():
             candidates = list(self.root.rglob("LevirCCcaptions.json"))
@@ -127,10 +136,71 @@ class ChangeDataset(Dataset):
             image = image.resize((self.image_size, self.image_size), resampling)
             array = np.array(image, dtype=np.uint8).copy()
         if is_mask:
-            array = (array > 127).astype(np.float32)[None]
+            if self.mask_mode == "multiclass":
+                # LEVIR-MCI 的 label 为三值灰度图：0 未变化 / 128 道路 / 255 建筑
+                classes = np.zeros_like(array, dtype=np.uint8)
+                classes[array >= 64] = 1
+                classes[array >= 192] = 2
+                array = classes.astype(np.float32)[None]
+            else:
+                array = (array > 127).astype(np.float32)[None]
         else:
             array = torch.from_numpy(array).permute(2, 0, 1).float().div(255.0)
         return torch.from_numpy(array) if is_mask else array
+
+    def _augment(self, image1, image2, mask):
+        """对 (T1, T2, Mask) 施加同步的几何增强 + 各自独立的光度抖动。
+
+        遥感影像没有固定朝向，翻转与 90° 旋转都是严格保标签的变换；
+        缩放裁剪提供尺度扰动，缓解模型对固定尺度的过拟合；
+        两个时相分别做亮度/对比度抖动，模拟真实的光照与季节差异。
+        """
+        # --- 几何：翻转 ---
+        if random.random() < 0.5:
+            image1, image2, mask = (
+                image1.flip(-1),
+                image2.flip(-1),
+                mask.flip(-1),
+            )
+        if random.random() < 0.5:
+            image1, image2, mask = (
+                image1.flip(-2),
+                image2.flip(-2),
+                mask.flip(-2),
+            )
+        # --- 几何：90° 旋转 ---
+        k = random.randint(0, 3)
+        if k:
+            image1 = torch.rot90(image1, k, dims=(-2, -1))
+            image2 = torch.rot90(image2, k, dims=(-2, -1))
+            mask = torch.rot90(mask, k, dims=(-2, -1))
+
+        # --- 几何：随机缩放裁剪 ---
+        if random.random() < 0.5:
+            size = self.image_size
+            crop = max(8, int(round(size * random.uniform(0.7, 1.0))))
+            top = random.randint(0, size - crop)
+            left = random.randint(0, size - crop)
+            window = (slice(None), slice(top, top + crop), slice(left, left + crop))
+            image1 = F.interpolate(
+                image1[window].unsqueeze(0), size=(size, size),
+                mode="bilinear", align_corners=False,
+            )[0]
+            image2 = F.interpolate(
+                image2[window].unsqueeze(0), size=(size, size),
+                mode="bilinear", align_corners=False,
+            )[0]
+            # mask 是类别索引，必须用最近邻，避免插值产生非法类别
+            mask = F.interpolate(
+                mask[window].unsqueeze(0), size=(size, size), mode="nearest",
+            )[0]
+
+        # --- 光度：两时相独立抖动 ---
+        for temporal in (image1, image2):
+            temporal.mul_(random.uniform(0.85, 1.15)).add_(random.uniform(-0.08, 0.08))
+        image1 = image1.clamp_(0.0, 1.0)
+        image2 = image2.clamp_(0.0, 1.0)
+        return image1, image2, mask
 
     def __getitem__(self, index):
         record = self.records[index]
@@ -138,10 +208,15 @@ class ChangeDataset(Dataset):
         captions = [s["raw"].strip() for s in record["sentences"]]
         caption_index = random.randrange(len(captions)) if self.training else 0
         caption = captions[caption_index]
+        image1 = self._read_image("A", filename)
+        image2 = self._read_image("B", filename)
+        mask = self._read_image("label", filename, is_mask=True)
+        if self.augment:
+            image1, image2, mask = self._augment(image1, image2, mask)
         item = {
-            "image1": self._read_image("A", filename),
-            "image2": self._read_image("B", filename),
-            "mask": self._read_image("label", filename, is_mask=True),
+            "image1": image1,
+            "image2": image2,
+            "mask": mask,
             "sample_id": filename,
             "caption": caption,
             "references": captions,
@@ -169,6 +244,17 @@ def collate_fn(batch):
     return result
 
 
+def _worker_init(worker_id):
+    """让每个 DataLoader 子进程拥有独立的 Python / NumPy 随机状态。
+
+    PyTorch 默认只播种 torch 与 numpy，Python 内置 random 会沿用父进程状态，
+    多进程时各 worker 的增强序列完全相同，削弱增强的多样性。
+    """
+    seed = (torch.initial_seed() + worker_id) % 2 ** 32
+    random.seed(seed)
+    np.random.seed(seed)
+
+
 def create_dataloader(
     root,
     split,
@@ -179,6 +265,8 @@ def create_dataloader(
     max_samples=None,
     seed=42,
     num_workers=0,
+    mask_mode="binary",
+    augment=False,
 ):
     dataset = ChangeDataset(
         root=root,
@@ -189,6 +277,8 @@ def create_dataloader(
         max_samples=max_samples,
         seed=seed,
         training=split == "train",
+        mask_mode=mask_mode,
+        augment=augment,
     )
     return DataLoader(
         dataset,
@@ -197,6 +287,9 @@ def create_dataloader(
         num_workers=num_workers,
         pin_memory=torch.cuda.is_available(),
         collate_fn=collate_fn,
+        worker_init_fn=_worker_init if num_workers > 0 else None,
+        persistent_workers=num_workers > 0,
+        prefetch_factor=4 if num_workers > 0 else None,
     )
 
 

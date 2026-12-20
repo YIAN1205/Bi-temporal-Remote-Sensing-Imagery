@@ -1,0 +1,88 @@
+{
+  "base": "improved_v13_s123_s123",
+  "other": "baseline_strong_s123",
+  "samples": 1929,
+  "bootstrap": {
+    "n": 5000,
+    "seed": 42,
+    "ci": "percentile 2.5/97.5"
+  },
+  "note": "Δ 定义为「base − other」的逐样本均值；用于估计仅更换随机种子带来的波动范围。",
+  "metrics": {
+    "iou": {
+      "mean_base": 0.3767162149268312,
+      "mean_other": 0.36709885438215994,
+      "delta": 0.009617360544671265,
+      "ci_low": 0.006045367316752431,
+      "ci_high": 0.013309597782158242,
+      "wins": 690,
+      "losses": 236,
+      "win_rate": 74.5,
+      "significant": true
+    },
+    "f1": {
+      "mean_base": 0.41471604434653564,
+      "mean_other": 0.4056562037337193,
+      "delta": 0.009059840612816268,
+      "ci_low": 0.0053243798991068235,
+      "ci_high": 0.013012099047394352,
+      "wins": 690,
+      "losses": 236,
+      "win_rate": 74.5,
+      "significant": true
+    },
+    "precision": {
+      "mean_base": 0.42484001237715346,
+      "mean_other": 0.4204351279211861,
+      "delta": 0.004404884455967338,
+      "ci_low": -0.0005195832395780074,
+      "ci_high": 0.00973737599003275,
+      "wins": 547,
+      "losses": 373,
+      "win_rate": 59.5,
+      "significant": false
+    },
+    "recall": {
+      "mean_base": 0.4182251483665197,
+      "mean_other": 0.4047609981057776,
+      "delta": 0.013464150260742097,
+      "ci_low": 0.009580042134685315,
+      "ci_high": 0.01755269696634739,
+      "wins": 629,
+      "losses": 288,
+      "win_rate": 68.6,
+      "significant": true
+    },
+    "bleu1": {
+      "mean_base": 0.8334188915950761,
+      "mean_other": 0.837021510853538,
+      "delta": -0.0036026192584619134,
+      "ci_low": -0.011474344818212015,
+      "ci_high": 0.004003249541122879,
+      "wins": 384,
+      "losses": 394,
+      "win_rate": 49.4,
+      "significant": false
+    },
+    "bleu4": {
+      "mean_base": 0.6608243393870419,
+      "mean_other": 0.6602726071247795,
+      "delta": 0.0005517322622624267,
+      "ci_low": -0.008853057614622378,
+      "ci_high": 0.009793127389088404,
+      "wins": 415,
+      "losses": 397,
+      "win_rate": 51.1,
+      "significant": false
+    }
+  },
+  "changed_subset": {
+    "samples": 976,
+    "iou_base": 0.7446,
+    "iou_other": 0.7255,
+    "delta": 0.018961,
+    "ci_low": 0.0119,
+    "ci_high": 0.0263,
+    "note": "GT 变化面积 > 0 的样本，Δ = v13(s123) − B1(s123) 的逐样本均值，bootstrap 5000 次"
+  }
+}

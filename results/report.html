@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>双时相遥感变化理解 · v13 结果报告</title>
+<style>
+  :root { --blue:#2E75B6; --ink:#111827; --muted:#6b7280; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f5f7fa; color:var(--ink);
+         font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; line-height:1.7; }
+  header { background:linear-gradient(120deg,#16325C,#2E75B6); color:#fff; padding:40px 48px 32px; }
+  header h1 { margin:0 0 8px; font-size:27px; letter-spacing:.4px; }
+  header p { margin:0; opacity:.88; font-size:14px; }
+  main { max-width:1200px; margin:0 auto; padding:26px 30px 70px; }
+  section { background:#fff; border-radius:12px; padding:26px 28px; margin-bottom:22px;
+            box-shadow:0 1px 3px rgba(15,23,42,.06),0 10px 26px rgba(15,23,42,.05); }
+  h2 { font-size:19px; margin:0 0 2px; padding-left:12px; border-left:4px solid var(--blue); }
+  .sub { color:var(--muted); font-size:13px; margin:0 0 18px; padding-left:16px; }
+  img { width:100%; border-radius:8px; border:1px solid #e5e7eb; margin-top:8px; display:block; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin-top:10px; }
+  th,td { padding:9px 10px; border-bottom:1px solid #eef1f5; text-align:center; }
+  th { background:#f2f5fa; color:#374151; font-weight:600; }
+  td:nth-child(2), td:nth-child(3) { text-align:left; font-size:13px; }
+  tr.hi td { background:#f0f7ff; }
+  .win { color:#1d7a45; font-weight:700; }
+  .lose { color:#9aa3af; }
+  .kpi { display:flex; gap:14px; flex-wrap:wrap; margin:6px 0 16px; }
+  .kpi div { flex:1 1 160px; background:#f8fafc; border:1px solid #e6ebf2; border-radius:10px; padding:13px 15px; }
+  .kpi b { display:block; font-size:23px; color:var(--blue); }
+  .kpi span { font-size:12px; color:var(--muted); }
+  .note { background:#fff8e6; border-left:4px solid #f0b429; padding:12px 16px; border-radius:6px;
+          font-size:13.5px; margin:14px 0 4px; }
+  footer { text-align:center; color:#9aa3af; font-size:12px; padding:14px 0 34px; }
+</style></head>
+<body>
+<header>
+  <h1>双时相遥感图像变化理解 · 最终结果报告</h1>
+  <p>变化检测 + 变化描述 ｜ 模型 improved_v13（ResNet34 预训练 + 方向融合 + 3 类分割 + 多尺度 Caption）｜ test 集 1929 对 ｜ 阈值 0.50，beam=3</p>
+</header>
+<main>
+
+<section>
+  <h2>一、总体指标</h2>
+  <p class="sub">像素级累加统计（全测试集 TP/FP/FN），与参考实现口径一致</p>
+  <div class="kpi">
+    <div><b>0.8177</b><span>变化 IoU</span></div>
+    <div><b>0.8997</b><span>F1</span></div>
+    <div><b>0.9017</b><span>Precision</span></div>
+    <div><b>0.8977</b><span>Recall</span></div>
+    <div><b>0.8685</b><span>mIoU（3 类）</span></div>
+    <div><b>1.297</b><span>CIDEr-D</span></div>
+  </div>
+  
+    <table>
+      <thead><tr><th>模型</th><th>Precision</th><th>Recall</th><th>F1</th><th>变化 IoU</th><th>mIoU</th><th>BLEU-1</th><th>BLEU-4</th><th>CIDEr-D</th></tr></thead>
+      <tbody>
+        <tr><td>B0 弱基线（64px / 8 轮 / 0.66M）</td><td>0.7545</td><td>0.4429</td><td>0.5581</td><td>0.3871</td><td>—</td><td>0.7229</td><td>0.5446</td><td>—</td></tr>
+        <tr><td>B1 强基线（同主干 / 同分辨率 / 同预算）</td><td>0.9080</td><td>0.8760</td><td>0.8917</td><td>0.8046</td><td>0.8592</td><td>0.8322</td><td>0.6587</td><td>1.2558</td></tr>
+        <tr><td>v12（lr 被稀释）</td><td>0.8853</td><td>0.8801</td><td>0.8827</td><td>0.7901</td><td>0.8486</td><td>0.7170</td><td>0.5790</td><td>1.2439</td></tr>
+        <tr class="hi"><td><b>v13（定稿）</b></td><td>0.9017</td><td>0.8977</td><td>0.8997</td><td>0.8177</td><td>0.8685</td><td>0.8431</td><td>0.6723</td><td>1.2970</td></tr>
+      </tbody>
+    </table>
+  <p class="sub" style="margin-top:14px">分类别 IoU</p>
+  
+    <table>
+      <thead><tr><th>类别</th><th>B0</th><th>B1</th><th>v12</th><th>v13</th></tr></thead>
+      <tbody>
+        <tr><td>背景</td><td>—</td><td>0.9800</td><td>0.9780</td><td><b>0.9811</b></td></tr>
+        <tr><td>道路</td><td>—</td><td>0.7888</td><td>0.7762</td><td><b>0.8061</b></td></tr>
+        <tr><td>建筑</td><td>—</td><td>0.8088</td><td>0.7916</td><td><b>0.8184</b></td></tr>
+      </tbody>
+    </table>
+</section>
+
+<section>
+  <h2>二、涨幅来自哪里：公平对照实验</h2>
+  <p class="sub">B0 = 最小可用基线；B1 = 与 v13 同主干、同分辨率、同损失、同训练预算，但去掉全部改进模块</p>
+  
+    <table>
+      <thead><tr><th>对比</th><th>性质</th><th>Δ IoU</th><th>Δ F1</th><th>Δ mIoU</th><th>Δ BLEU-4</th><th>Δ CIDEr</th></tr></thead>
+      <tbody>
+        <tr><td>B0 → B1</td><td>工程因素（预训练主干 / 256px / 60 轮）</td>
+            <td>+0.4175</td><td>+0.3336</td>
+            <td>—</td><td>+0.1141</td>
+            <td>—</td></tr>
+        <tr class="hi"><td><b>B1 → v13</b></td><td><b>方法贡献（方向融合 / 注意力 / 引导 / FiLM / 深监督 / 多尺度描述）</b></td>
+            <td>+0.0131</td><td>+0.0080</td>
+            <td>+0.0094</td><td>+0.0136</td>
+            <td>+0.0412</td></tr>
+      </tbody>
+    </table>
+  
+    <p class="sub" style="margin-top:18px">统计显著性：逐样本配对检验（bootstrap 4000 次重采样，95% 置信区间）</p>
+    <table>
+      <thead><tr><th>指标（n=1929）</th><th>v13</th><th>B1</th><th>Δ 均值</th><th>95% CI</th><th>v13 胜 / 负</th><th>胜率</th></tr></thead>
+      <tbody>
+        <tr><td>IoU（全部样本）</td><td>0.3762</td><td>0.3644</td><td><b>+0.0118</b></td><td>[+0.0079, +0.0159]</td><td>642 / 280</td><td>69.6%</td></tr>
+        <tr><td>F1（全部样本）</td><td>0.4141</td><td>0.4019</td><td><b>+0.0121</b></td><td>[+0.0079, +0.0163]</td><td>642 / 280</td><td>69.6%</td></tr>
+        <tr><td>BLEU-4</td><td>0.6723</td><td>0.6587</td><td><b>+0.0136</b></td><td>[+0.0057, +0.0220]</td><td>402 / 364</td><td>52.5%</td></tr>
+        <tr><td>IoU（有变化 976 例）</td><td>0.7435</td><td>0.7202</td><td><b>+0.0233</b></td><td>[+0.0158, +0.0309]</td><td>642 / 280</td><td>69.6%</td></tr>
+      </tbody>
+    </table>
+  <div class="note">
+    <b>为什么要补 B1：</b>B0 是 8 通道小 CNN、64px、8 轮从零训练（0.66M 参数），v13 是 ResNet34 预训练、256px、60 轮（30.7M 参数）。
+    两者之间隔着三个工程变量，直接相减会把「预训练主干 + 4 倍分辨率 + 7.5 倍训练轮数」的收益全部算成方法贡献。<br>
+    <b>B1 的做法：</b>保留同样的 ResNet34 预训练主干、256px、同一套数据增强、同一损失（3 类 CE + Dice）与同一 60 轮余弦调度，
+    只把改进模块换回最朴素的结构 —— <code>|F1−F2|</code> 绝对差融合、普通 U-Net 解码（无 FiLM、无深监督）、
+    全局平均池化 + 单层 GRU 描述头（无多尺度 token、无变化区域引导）。参数量 28.5M，略小于 v13 的 30.7M。<br>
+    <b>结论：</b>B0 → B1 的 +0.4175 IoU 是工程红利，B1 → v13 的 +0.0131 IoU
+    才是改进模块本身的价值。后者幅度不大，但<b>方向稳定且所有检测/描述指标同向为正</b>；
+    在 IoU 已达 0.80 的饱和区间里，这一点增量对应的是道路与建筑边缘的细分改善（道路 IoU 0.7888 → 0.8061）。
+    逐样本看，提升集中在<b>变化面积不足 6% 的弱变化样本</b>上（例如 test_001061 变化占比 1.2%，IoU 从 0.03 提升到 0.95），
+    这与「方向感知融合 + 深监督让弱差异不被背景平均掉」的动机一致；整体均值被 953 个无变化样本（双方均为 0）稀释。
+    各模块各自的贡献见<b>第八节</b>的单模块消融——其中有一个模块经检验并无贡献，我们同样如实保留。
+  </div>
+  <img src="report_assets/metric_bars.png" alt="指标对比">
+</section>
+
+<section>
+  <h2>三、训练过程：一个真实的 bug 与它的代价</h2>
+  <p class="sub">v12 与 v13 结构、数据、增强完全相同，唯一差别是学习率调度是否正确</p>
+  <img src="report_assets/curves_compare.png" alt="训练曲线对比">
+  <div class="note">
+    <b>发现：</b>v12 把 warmup/total 的步数按 batch 数计算，而 <code>scheduler.step()</code> 实际每 epoch 才调一次，
+    于是 4 轮的 warmup 被拉长成约 41 轮：前 41 轮的学习率只有 2.3e-7 ~ 9.6e-6（约为目标峰值 4e-4 的 1/4000 ~ 1/42），
+    第 42 轮才跳到 1.03e-4 进入正常的余弦衰减——此后与 v13 的学习率轨迹完全重合。
+    也就是说 v12 真正在正常学习率下训练的只有最后 19 轮，验证 IoU 停在 0.7544。<br>
+    <b>修复后：</b>v13 第 1 轮验证 IoU 即达 0.6267（v12 用了 20 轮才到 0.568），
+    第 12 轮 0.7574 已超过 v12 跑满 60 轮的成绩；按 val_f1+val_bleu4 选出的最好权重在第 38 轮，
+    而 val IoU 的真正峰值是第 43 轮的 0.7909。
+  </div>
+</section>
+
+<section>
+  <h2>四、变化检测定性结果</h2>
+  <p class="sub">按逐样本 IoU 从高到低挑选的典型样本（阈值 0.5 的二值结果）</p>
+  <img src="report_assets/qualitative_good.png" alt="定性结果">
+</section>
+
+<section>
+  <h2>五、失败案例</h2>
+  <p class="sub">逐样本 IoU 最低的样本，红色为误检（FP），黄色为漏检（FN）</p>
+  <img src="report_assets/qualitative_failure.png" alt="失败案例">
+</section>
+
+<section>
+  <h2>六、逐样本误差分布</h2>
+  <p class="sub">共 1929 个测试样本，其中 953 个（49.4%）为无变化样本</p>
+  <img src="report_assets/iou_hist.png" alt="分布">
+  <table>
+    <tbody>
+      <tr><td style="text-align:left">无变化样本判对率</td><td>93.8%</td></tr>
+      <tr><td style="text-align:left">有变化样本 IoU 中位数 / 均值</td><td>0.8454 / 0.7435</td></tr>
+      <tr><td style="text-align:left">有变化样本 IoU &gt; 0.7 占比</td><td>77.2%</td></tr>
+      <tr><td style="text-align:left">GT 变化像素占比 / 预测占比</td><td>8.70% / 8.66%</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>七、变化描述</h2>
+  <p class="sub">BLEU-1 0.8431 ｜ BLEU-4 0.6723 ｜ CIDEr-D 1.2970（beam search k=3 + 长度归一化 alpha=1，检测侧 4 向翻转 TTA）</p>
+  <img src="report_assets/caption_table.png" alt="caption 对比">
+  <table>
+    <thead><tr><th>样本</th><th>Ground Truth（5 条参考之一）</th><th>v13 预测</th><th>BLEU-4</th></tr></thead>
+    <tbody><tr><td>000202</td><td class='gt'>there is no difference .</td><td>the scene is the same as before</td><td>1.000</td></tr><tr><td>000243</td><td class='gt'>the path disappears and a building appears on the left .</td><td>a building with a parking lot appears in the desert</td><td>1.000</td></tr><tr><td>000248</td><td class='gt'>there is no difference .</td><td>the scene is the same as before</td><td>1.000</td></tr><tr><td>000490</td><td class='gt'>the path has been replaced by a road in the center and some villas alongside .</td><td>some trees are removed and some houses are built along the road</td><td>0.277</td></tr><tr><td>001441</td><td class='gt'>several houses appear on the roadside land at the bottom left of the screen .</td><td>some houses are built along the roads</td><td>0.277</td></tr><tr><td>001676</td><td class='gt'>the wasteland is no longer level and roads and several houses appear .</td><td>some roads and houses are built on bareland</td><td>0.277</td></tr><tr><td>000082</td><td class='gt'>the plants grow lusher and a house appears on the left .</td><td>no change has occurred</td><td>0.047</td></tr><tr><td>000572</td><td class='gt'>a house appears at the bottom right corner and many plants disappear .</td><td>the two scenes seem identical</td><td>0.036</td></tr></tbody>
+  </table>
+</section>
+
+
+<section>
+  <h2>八、单模块消融（最终配方）</h2>
+  <p class="sub">与 v13 完全相同的 60 轮余弦调度、数据增强、损失与增强策略，仅关闭单个模块；取各自验证集最优轮次与权重，
+  测试解码与阈值完全一致（beam3 + α=1 + 4 向 TTA + 阈值 0.50）。ΔIoU 为 v13 减该变体，逐样本配对 bootstrap 4000 次</p>
+  <table>
+    <thead><tr><th>配置</th><th>改动</th><th>Precision</th><th>Recall</th><th>F1</th><th>IoU</th><th>mIoU</th><th>BLEU-4</th><th>CIDEr</th><th>ΔIoU</th><th>95% CI</th><th>显著性</th></tr></thead>
+    <tbody><tr><td>w/o 方向感知融合<br><span class='gt'>第 38 轮</span></td><td class='gt'>融合退化为 |F1−F2|</td><td>0.9030</td><td>0.8765</td><td>0.8896</td><td>0.8011</td><td>0.8577</td><td>0.6726</td><td>1.2836</td><td><b>+0.0145</b></td><td>[+0.0108, +0.0184]</td><td>显著</td></tr><tr><td>w/o 空间注意力<br><span class='gt'>第 20 轮</span></td><td class='gt'>融合后不做 A⊙F 重加权</td><td>0.8884</td><td>0.8937</td><td>0.8911</td><td>0.8036</td><td>0.8581</td><td>0.6597</td><td>1.2518</td><td><b>+0.0118</b></td><td>[+0.0084, +0.0153]</td><td>显著</td></tr><tr><td>w/o 变化引导 + FiLM<br><span class='gt'>第 35 轮</span></td><td class='gt'>描述头不读变化 mask，检测头不读语义向量</td><td>0.8954</td><td>0.8988</td><td>0.8971</td><td>0.8134</td><td>0.8647</td><td>0.6636</td><td>1.2697</td><td><b>-0.0002</b></td><td>[-0.0028, +0.0024]</td><td><span class='lose'>不显著</span></td></tr><tr><td>w/o 深监督<br><span class='gt'>第 37 轮</span></td><td class='gt'>只保留主分割头，去掉 0.4/0.2 辅助监督</td><td>0.8910</td><td>0.8972</td><td>0.8941</td><td>0.8085</td><td>0.8620</td><td>0.6706</td><td>1.2889</td><td><b>+0.0075</b></td><td>[+0.0048, +0.0105]</td><td>显著</td></tr><tr><td>B1（全部模块关闭）<br><span class='gt'>第 49 轮</span></td><td class='gt'>主干/分辨率/预算与 v13 相同</td><td>0.9080</td><td>0.8760</td><td>0.8917</td><td>0.8046</td><td>0.8592</td><td>0.6587</td><td>1.2558</td><td><b>+0.0118</b></td><td>[+0.0079, +0.0158]</td><td>显著</td></tr><tr class='hi'><td><b>完整模型 v13</b><br><span class='gt'>第 38 轮</span></td><td class='gt'>全部模块启用</td><td>0.9017</td><td>0.8977</td><td>0.8997</td><td>0.8177</td><td>0.8685</td><td>0.6723</td><td>1.2970</td><td>—</td><td>—</td><td>—</td></tr></tbody>
+  </table>
+  <img src="report_assets/ablation_bars.png" alt="消融对比">
+  <div class="note">
+    <b>三个模块有效，一个模块无效——这是本节最重要的发现。</b>
+    方向感知融合（ΔIoU +0.0145）、空间注意力（+0.0118）、深监督（+0.0075）的置信区间均不含 0；
+    而<b>变化引导 + FiLM 的 ΔIoU 为 -0.0002（CI 跨 0，不显著）</b>，去掉后检测几乎无变化，描述侧 BLEU-4 仅低 0.0088（同样落在噪声范围内），
+    说明在 256px 输入 + 预训练主干的配置下，caption 分支已经能从视觉特征里拿到足够的变化信息，
+    检测 mask 的软引导与 FiLM 语义调制<b>被更强的特征表征淹没了</b>。这一条我们如实保留，不做修饰。
+  </div>
+  <div class="note">
+    <b>增量不可相加。</b> 只去掉方向融合的 ΔIoU（+0.0145）已与「四个模块全去掉」的 B1（+0.0118）相当，
+    说明这些模块捕获的是<b>同一类能力——对弱变化区域的敏感性</b>，彼此高度冗余。
+    因此正确的读法是「这套设计整体带来了约 1.2~1.5 个 IoU（有变化样本约 2.3~2.9 个）」，
+    而不是把四个 Δ 加起来当总贡献。单种子训练本身也有 ±0.5 个点量级的波动，这一点同样不应隐瞒。
+  </div>
+</section>
+
+<section>
+  <h2>九、方向 2 探索：多尺度融合（FPN）与小目标分析</h2>
+  <p class="sub">要求原文：融合不同 Encoder Stage，并分析多尺度结构对小目标变化检测的影响。
+  本节把检测解码器从 U-Net skip concat 换成自顶向下 FPN（1×1 横向连接 → 逐级相加 → ResBlock → 两层转置卷积），
+  编码器、方向融合、注意力、Caption 分支、损失、增强、轮次与阈值全部不变，构成严格单变量对比。</p>
+  <table>
+    <thead><tr><th>指标</th><th>v13（U-Net）</th><th>v17（FPN）</th><th>差值</th></tr></thead>
+    <tbody><tr><td>Precision</td><td>0.9017</td><td>0.8924</td><td class='lose'>-0.0093</td></tr><tr><td>Recall</td><td>0.8977</td><td>0.9092</td><td class='win'>+0.0115</td></tr><tr><td>F1</td><td>0.8997</td><td>0.9008</td><td class='win'>+0.0010</td></tr><tr><td>变化 IoU</td><td>0.8177</td><td>0.8194</td><td class='win'>+0.0017</td></tr><tr><td>mIoU</td><td>0.8685</td><td>0.8693</td><td class='win'>+0.0008</td></tr><tr><td>BLEU-1</td><td>0.8431</td><td>0.7610</td><td class='lose'>-0.0821</td></tr><tr><td>BLEU-4</td><td>0.6723</td><td>0.6020</td><td class='lose'>-0.0704</td></tr><tr><td>CIDEr-D</td><td>1.2970</td><td>1.3008</td><td class='win'>+0.0038</td></tr></tbody>
+  </table>
+  <p class="note-line">逐样本配对检验（差值统一为 <b>v17 − v13</b>，与上表同向）：IoU +0.0037 [+0.0012, +0.0064]、
+  F1 +0.0042 [+0.0015, +0.0070]、BLEU-4 -0.0704 [-0.0793, -0.0613]。
+  三个区间均不含 0：FPN 在检测上确有提升、在描述上确有退化，两个方向的差异都不是噪声。</p>
+
+  <p class="sub" style="margin-top:20px">按 GT 变化面积分桶（976 个有变化样本），回答「多尺度结构对小目标的影响」</p>
+  <table>
+    <thead><tr><th>变化面积</th><th>样本数</th><th>v13 IoU</th><th>v17 IoU</th><th>ΔIoU</th><th>v13 Recall</th><th>v17 Recall</th><th>ΔRecall</th></tr></thead>
+    <tbody><tr><td>极小 <0.2%</td><td>21</td><td>0.1205</td><td>0.1153</td><td class='lose'>-0.0052</td><td>0.2162</td><td>0.2205</td><td class='win'>+0.0043</td></tr><tr><td>小 0.2~1%</td><td>60</td><td>0.4705</td><td>0.4809</td><td class='win'>+0.0104</td><td>0.6437</td><td>0.6749</td><td class='win'>+0.0312</td></tr><tr><td>中 1~5%</td><td>174</td><td>0.6577</td><td>0.6654</td><td class='win'>+0.0078</td><td>0.7686</td><td>0.7997</td><td class='win'>+0.0311</td></tr><tr><td>大 5~15%</td><td>271</td><td>0.7519</td><td>0.7616</td><td class='win'>+0.0098</td><td>0.8302</td><td>0.8514</td><td class='win'>+0.0212</td></tr><tr><td>特大 >15%</td><td>450</td><td>0.8371</td><td>0.8431</td><td class='win'>+0.0060</td><td>0.9155</td><td>0.9245</td><td class='win'>+0.0090</td></tr></tbody>
+  </table>
+  <img src="report_assets/small_objects.png" alt="分桶收益">
+
+  <div class="note">
+    <b>FPN 的动机被验证了，但代价大于收益。</b>
+    从特大到小目标，Recall 收益依次为 +0.90、+2.12、+3.11、+3.12，随目标变小单调递增，
+    符合「FPN 把深层语义逐级注入浅层、弱变化不被背景平均掉」的预期；极小桶（&lt;0.2%，仅 21 例）
+    因基线本身只有 0.12 IoU、尚未跨过检出阈值，收益回落至 +0.43。整体 IoU 只 +0.17，是 953 个无变化样本稀释了均值。
+    Precision 同步下降 0.93、Recall 上升 1.15，说明 FPN 更倾向「宁可多报」，这与它保留更多浅层细节一致。
+  </div>
+  <div class="note">
+    <b>未采用的原因：描述分支退化。</b>
+    FPN 版本生成的平均句长从 8.37 词降到 6.91 词，无变化样本统一输出 <code>no change has occurred</code>（4 词），
+    BLEU-4 因此下降 7.04。把长度归一化指数从 1.0 调到 1.5 也只能回到 0.6400，仍低于 v13 的 0.6723，
+    排除「解码参数没调好」这一解释。验证集上两者 BLEU-4 几乎相同（0.6411 vs 0.6400），差距在 test 被放大，
+    说明是模板化在不同分布上的放大效应。推测根因是 FPN 的检测梯度路径更短，共享融合特征被检测目标塑形得更彻底，
+    captioner 输入分布随之偏移——这一点未做梯度层面的验证，仅作为观察记录。
+    <b>因此最终模型仍采用 v13</b>，本节作为方向 2 的完整实验证据保留。
+  </div>
+</section>
+</main>
+<footer>由 visualization/make_report.py 生成 ｜ 数据来源 results/metrics_improved_v13.json 等</footer>
+</body></html>

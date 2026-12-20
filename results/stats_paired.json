@@ -1,0 +1,461 @@
+{
+  "baseline_tag": "improved_v13",
+  "bootstrap": {
+    "n": 5000,
+    "seed": 42,
+    "ci": "percentile 2.5/97.5"
+  },
+  "note": "Δ 定义为「v13 − 对照模型」的逐样本均值；与像素级累计 IoU 是两种口径，不能混用。",
+  "comparisons": {
+    "baseline_strong": {
+      "label": "B1 公平基线",
+      "delta_label": "v13 − B1",
+      "samples": 1929,
+      "metrics": {
+        "iou": {
+          "mean_base": 0.3762,
+          "mean_other": 0.3644,
+          "delta": 0.0118,
+          "ci_low": 0.0079,
+          "ci_high": 0.0159,
+          "p_le_zero": 0.0,
+          "wins": 642,
+          "losses": 280,
+          "ties": 1007,
+          "win_rate": 69.6,
+          "significant": true
+        },
+        "f1": {
+          "mean_base": 0.4141,
+          "mean_other": 0.4019,
+          "delta": 0.0121,
+          "ci_low": 0.0079,
+          "ci_high": 0.0163,
+          "p_le_zero": 0.0,
+          "wins": 642,
+          "losses": 280,
+          "ties": 1007,
+          "win_rate": 69.6,
+          "significant": true
+        },
+        "bleu4": {
+          "mean_base": 0.6723,
+          "mean_other": 0.6587,
+          "delta": 0.0136,
+          "ci_low": 0.0058,
+          "ci_high": 0.0218,
+          "p_le_zero": 0.0004,
+          "wins": 402,
+          "losses": 364,
+          "ties": 1163,
+          "win_rate": 52.5,
+          "significant": true
+        },
+        "bleu1": {
+          "mean_base": 0.8431,
+          "mean_other": 0.8322,
+          "delta": 0.0109,
+          "ci_low": 0.004,
+          "ci_high": 0.0177,
+          "p_le_zero": 0.0006,
+          "wins": 393,
+          "losses": 324,
+          "ties": 1212,
+          "win_rate": 54.8,
+          "significant": true
+        }
+      },
+      "changed_subset": {
+        "samples": 976,
+        "iou_base": 0.7435,
+        "iou_other": 0.7202,
+        "delta": 0.0233,
+        "ci_low": 0.0156,
+        "ci_high": 0.031
+      }
+    },
+    "improved_v17": {
+      "label": "v17（FPN）",
+      "delta_label": "v13 − v17",
+      "samples": 1929,
+      "metrics": {
+        "iou": {
+          "mean_base": 0.3762,
+          "mean_other": 0.3799,
+          "delta": -0.0037,
+          "ci_low": -0.0064,
+          "ci_high": -0.0012,
+          "p_le_zero": 0.998,
+          "wins": 404,
+          "losses": 525,
+          "ties": 1000,
+          "win_rate": 43.5,
+          "significant": true
+        },
+        "f1": {
+          "mean_base": 0.4141,
+          "mean_other": 0.4182,
+          "delta": -0.0042,
+          "ci_low": -0.007,
+          "ci_high": -0.0015,
+          "p_le_zero": 0.9996,
+          "wins": 404,
+          "losses": 525,
+          "ties": 1000,
+          "win_rate": 43.5,
+          "significant": true
+        },
+        "bleu4": {
+          "mean_base": 0.6723,
+          "mean_other": 0.602,
+          "delta": 0.0704,
+          "ci_low": 0.0616,
+          "ci_high": 0.0793,
+          "p_le_zero": 0.0,
+          "wins": 928,
+          "losses": 362,
+          "ties": 639,
+          "win_rate": 71.9,
+          "significant": true
+        },
+        "bleu1": {
+          "mean_base": 0.8431,
+          "mean_other": 0.761,
+          "delta": 0.0821,
+          "ci_low": 0.0739,
+          "ci_high": 0.0902,
+          "p_le_zero": 0.0,
+          "wins": 962,
+          "losses": 297,
+          "ties": 670,
+          "win_rate": 76.4,
+          "significant": true
+        }
+      },
+      "changed_subset": {
+        "samples": 976,
+        "iou_base": 0.7435,
+        "iou_other": 0.7509,
+        "delta": -0.0074,
+        "ci_low": -0.0128,
+        "ci_high": -0.0024
+      }
+    },
+    "ablation_no_direction_t50": {
+      "label": "w/o 方向感知融合",
+      "delta_label": "v13 − w/o 方向",
+      "samples": 1929,
+      "metrics": {
+        "iou": {
+          "mean_base": 0.3762,
+          "mean_other": 0.3617,
+          "delta": 0.0145,
+          "ci_low": 0.0108,
+          "ci_high": 0.0183,
+          "p_le_zero": 0.0,
+          "wins": 713,
+          "losses": 208,
+          "ties": 1008,
+          "win_rate": 77.4,
+          "significant": true
+        },
+        "f1": {
+          "mean_base": 0.4141,
+          "mean_other": 0.3999,
+          "delta": 0.0142,
+          "ci_low": 0.0102,
+          "ci_high": 0.0183,
+          "p_le_zero": 0.0,
+          "wins": 713,
+          "losses": 208,
+          "ties": 1008,
+          "win_rate": 77.4,
+          "significant": true
+        },
+        "bleu4": {
+          "mean_base": 0.6723,
+          "mean_other": 0.6726,
+          "delta": -0.0003,
+          "ci_low": -0.0079,
+          "ci_high": 0.0073,
+          "p_le_zero": 0.5284,
+          "wins": 342,
+          "losses": 362,
+          "ties": 1225,
+          "win_rate": 48.6,
+          "significant": false
+        },
+        "bleu1": {
+          "mean_base": 0.8431,
+          "mean_other": 0.8421,
+          "delta": 0.001,
+          "ci_low": -0.0052,
+          "ci_high": 0.0072,
+          "p_le_zero": 0.38,
+          "wins": 332,
+          "losses": 329,
+          "ties": 1268,
+          "win_rate": 50.2,
+          "significant": false
+        }
+      },
+      "changed_subset": {
+        "samples": 976,
+        "iou_base": 0.7435,
+        "iou_other": 0.7149,
+        "delta": 0.0286,
+        "ci_low": 0.0213,
+        "ci_high": 0.0362
+      }
+    },
+    "ablation_no_attention_t50": {
+      "label": "w/o 空间注意力",
+      "delta_label": "v13 − w/o 注意力",
+      "samples": 1929,
+      "metrics": {
+        "iou": {
+          "mean_base": 0.3762,
+          "mean_other": 0.3644,
+          "delta": 0.0118,
+          "ci_low": 0.0084,
+          "ci_high": 0.0153,
+          "p_le_zero": 0.0,
+          "wins": 729,
+          "losses": 199,
+          "ties": 1001,
+          "win_rate": 78.6,
+          "significant": true
+        },
+        "f1": {
+          "mean_base": 0.4141,
+          "mean_other": 0.4046,
+          "delta": 0.0095,
+          "ci_low": 0.0059,
+          "ci_high": 0.0131,
+          "p_le_zero": 0.0,
+          "wins": 729,
+          "losses": 199,
+          "ties": 1001,
+          "win_rate": 78.6,
+          "significant": true
+        },
+        "bleu4": {
+          "mean_base": 0.6723,
+          "mean_other": 0.6597,
+          "delta": 0.0126,
+          "ci_low": 0.0047,
+          "ci_high": 0.0203,
+          "p_le_zero": 0.0002,
+          "wins": 395,
+          "losses": 334,
+          "ties": 1200,
+          "win_rate": 54.2,
+          "significant": true
+        },
+        "bleu1": {
+          "mean_base": 0.8431,
+          "mean_other": 0.8281,
+          "delta": 0.015,
+          "ci_low": 0.0084,
+          "ci_high": 0.0215,
+          "p_le_zero": 0.0,
+          "wins": 402,
+          "losses": 293,
+          "ties": 1234,
+          "win_rate": 57.8,
+          "significant": true
+        }
+      },
+      "changed_subset": {
+        "samples": 976,
+        "iou_base": 0.7435,
+        "iou_other": 0.7203,
+        "delta": 0.0232,
+        "ci_low": 0.0166,
+        "ci_high": 0.0296
+      }
+    },
+    "ablation_no_guidance_film_t50": {
+      "label": "w/o FiLM",
+      "delta_label": "v13 − w/o FiLM",
+      "samples": 1929,
+      "metrics": {
+        "iou": {
+          "mean_base": 0.3762,
+          "mean_other": 0.3763,
+          "delta": -0.0002,
+          "ci_low": -0.0029,
+          "ci_high": 0.0024,
+          "p_le_zero": 0.5318,
+          "wins": 511,
+          "losses": 420,
+          "ties": 998,
+          "win_rate": 54.9,
+          "significant": false
+        },
+        "f1": {
+          "mean_base": 0.4141,
+          "mean_other": 0.415,
+          "delta": -0.0009,
+          "ci_low": -0.0038,
+          "ci_high": 0.0019,
+          "p_le_zero": 0.7376,
+          "wins": 511,
+          "losses": 420,
+          "ties": 998,
+          "win_rate": 54.9,
+          "significant": false
+        },
+        "bleu4": {
+          "mean_base": 0.6723,
+          "mean_other": 0.6636,
+          "delta": 0.0088,
+          "ci_low": 0.0011,
+          "ci_high": 0.0164,
+          "p_le_zero": 0.0132,
+          "wins": 366,
+          "losses": 330,
+          "ties": 1233,
+          "win_rate": 52.6,
+          "significant": true
+        },
+        "bleu1": {
+          "mean_base": 0.8431,
+          "mean_other": 0.8364,
+          "delta": 0.0067,
+          "ci_low": 0.0002,
+          "ci_high": 0.0135,
+          "p_le_zero": 0.0218,
+          "wins": 341,
+          "losses": 322,
+          "ties": 1266,
+          "win_rate": 51.4,
+          "significant": true
+        }
+      },
+      "changed_subset": {
+        "samples": 976,
+        "iou_base": 0.7435,
+        "iou_other": 0.7438,
+        "delta": -0.0003,
+        "ci_low": -0.0055,
+        "ci_high": 0.0046
+      }
+    },
+    "ablation_no_deepsup_t50": {
+      "label": "w/o 深监督",
+      "delta_label": "v13 − w/o 深监督",
+      "samples": 1929,
+      "metrics": {
+        "iou": {
+          "mean_base": 0.3762,
+          "mean_other": 0.3687,
+          "delta": 0.0075,
+          "ci_low": 0.0048,
+          "ci_high": 0.0104,
+          "p_le_zero": 0.0,
+          "wins": 632,
+          "losses": 293,
+          "ties": 1004,
+          "win_rate": 68.3,
+          "significant": true
+        },
+        "f1": {
+          "mean_base": 0.4141,
+          "mean_other": 0.4071,
+          "delta": 0.007,
+          "ci_low": 0.004,
+          "ci_high": 0.01,
+          "p_le_zero": 0.0,
+          "wins": 632,
+          "losses": 293,
+          "ties": 1004,
+          "win_rate": 68.3,
+          "significant": true
+        },
+        "bleu4": {
+          "mean_base": 0.6723,
+          "mean_other": 0.6706,
+          "delta": 0.0017,
+          "ci_low": -0.0056,
+          "ci_high": 0.0089,
+          "p_le_zero": 0.3232,
+          "wins": 326,
+          "losses": 350,
+          "ties": 1253,
+          "win_rate": 48.2,
+          "significant": false
+        },
+        "bleu1": {
+          "mean_base": 0.8431,
+          "mean_other": 0.8436,
+          "delta": -0.0005,
+          "ci_low": -0.0068,
+          "ci_high": 0.0061,
+          "p_le_zero": 0.5706,
+          "wins": 310,
+          "losses": 327,
+          "ties": 1292,
+          "win_rate": 48.7,
+          "significant": false
+        }
+      },
+      "changed_subset": {
+        "samples": 976,
+        "iou_base": 0.7435,
+        "iou_other": 0.7286,
+        "delta": 0.0149,
+        "ci_low": 0.0094,
+        "ci_high": 0.0204
+      }
+    }
+  },
+  "area_buckets_v13_vs_v17": [
+    {
+      "bucket": "极小 <0.2%",
+      "samples": 21,
+      "iou_base": 0.1205,
+      "iou_other": 0.1153,
+      "delta_iou": 0.0052,
+      "recall_base": 0.2162,
+      "recall_other": 0.2205
+    },
+    {
+      "bucket": "小 0.2~1%",
+      "samples": 60,
+      "iou_base": 0.4705,
+      "iou_other": 0.4809,
+      "delta_iou": -0.0104,
+      "recall_base": 0.6437,
+      "recall_other": 0.6749
+    },
+    {
+      "bucket": "中 1~5%",
+      "samples": 174,
+      "iou_base": 0.6577,
+      "iou_other": 0.6654,
+      "delta_iou": -0.0078,
+      "recall_base": 0.7686,
+      "recall_other": 0.7997
+    },
+    {
+      "bucket": "大 5~15%",
+      "samples": 271,
+      "iou_base": 0.7519,
+      "iou_other": 0.7616,
+      "delta_iou": -0.0098,
+      "recall_base": 0.8302,
+      "recall_other": 0.8514
+    },
+    {
+      "bucket": "特大 >15%",
+      "samples": 450,
+      "iou_base": 0.8371,
+      "iou_other": 0.8431,
+      "delta_iou": -0.006,
+      "recall_base": 0.9155,
+      "recall_other": 0.9245
+    }
+  ],
+  "area_buckets_note": "IoU 为逐样本均值；Recall 为桶内像素累计 TP/(TP+FN)（微平均）。"
+}

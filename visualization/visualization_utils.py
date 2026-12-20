@@ -44,6 +44,18 @@ def overlay_mask(image, mask, color=(239, 68, 68), alpha=0.45, threshold=0.5):
     return np.clip(result, 0, 1)
 
 
+def colored_mask(mask, color=(239, 68, 68), background=(0.12, 0.13, 0.15), threshold=0.5):
+    """把二值 Mask 直接渲染成彩色图，便于和 GT、各模型 Pred 并排比较。"""
+    binary = as_mask(mask, threshold)
+    rgb = np.asarray(color, dtype=np.float32)
+    if rgb.max(initial=0) > 1.0:
+        rgb /= 255.0
+    image = np.empty((*binary.shape, 3), dtype=np.float32)
+    image[:] = background
+    image[binary] = rgb
+    return np.clip(image, 0, 1)
+
+
 def error_map(image, ground_truth, prediction, alpha=0.55):
     base = as_rgb(image)
     gt = as_mask(ground_truth)

@@ -14,7 +14,12 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from evaluate import detection_metrics, sentence_bleu
 from visualization.inference import load_trained_model, predict_pair
-from visualization.visualization_utils import attention_heatmap, error_map, overlay_mask
+from visualization.visualization_utils import (
+    attention_heatmap,
+    colored_mask,
+    error_map,
+    overlay_mask,
+)
 
 
 st.set_page_config(page_title="双时相遥感图像变化理解系统", page_icon=None, layout="wide")
@@ -60,17 +65,33 @@ with st.sidebar:
         os.environ.get("LEVIR_MCI_ROOT", str(PROJECT_ROOT / "LEVIR-MCI-dataset")),
     )
     baseline_path = st.text_input(
-        "Baseline 权重", str(PROJECT_ROOT / "checkpoints" / "baseline_best.pth")
+        "Baseline 权重（B0 弱基线）", str(PROJECT_ROOT / "checkpoints" / "baseline_best.pth")
+    )
+    strong_path = st.text_input(
+        "Strong Baseline 权重（B1 公平基线）",
+        str(PROJECT_ROOT / "checkpoints" / "baseline_strong_best.pth"),
     )
     improved_path = st.text_input(
-        "Improved 权重", str(PROJECT_ROOT / "checkpoints" / "improved_best.pth")
+        "Improved 权重（v13）", str(PROJECT_ROOT / "checkpoints" / "improved_v13_best.pth")
     )
     selected_models = st.multiselect(
-        "同时显示的模型", ["baseline", "improved"], default=["baseline", "improved"]
+        "同时显示的模型",
+        ["baseline", "strong_baseline", "improved"],
+        default=["strong_baseline", "improved"],
     )
     threshold = st.slider("Mask 二值化阈值", 0.05, 0.95, 0.5, 0.05)
     alpha = st.slider("Overlay 透明度", 0.0, 1.0, 0.45, 0.05)
     color = hex_color(st.color_picker("变化区域颜色", "#EF4444"))
+    with st.expander("解码设置（与报告口径一致）", expanded=False):
+        beam = st.slider("Beam Search 宽度", 1, 5, 3, 1, help="1 表示 Greedy Search；报告用 3")
+        length_alpha = st.slider(
+            "长度归一化 alpha", 0.0, 1.5, 1.0, 0.1, help="score / len**alpha，报告用 1.0"
+        )
+        tta = st.selectbox(
+            "检测 TTA", ["hv", "h", "none"], index=0,
+            help="hv = 水平+垂直共 4 向翻转平均；报告最终结果使用 hv",
+        )
+    tta_mode = "" if tta == "none" else tta
     input_mode = st.radio("输入方式", ["数据集样本选择", "上传双时相图像"])
 
 records = None
@@ -86,8 +107,10 @@ if input_mode == "数据集样本选择":
         filter_name = st.sidebar.selectbox(
             "案例筛选", ["All Samples", "Only Correct Samples", "Only Failed Samples"]
         )
-        prediction_file = PROJECT_ROOT / "results" / "predictions_improved.json"
-        if filter_name != "All Samples" and prediction_file.exists():
+        prediction_file = PROJECT_ROOT / "results" / "predictions_improved_v13.json"
+        if filter_name != "All Samples" and split != "test":
+            st.sidebar.info("逐样本筛选基于 test 集的预计算指标，切换到 test 划分可用。")
+        elif filter_name != "All Samples" and prediction_file.exists():
             predictions = {
                 row["sample_id"]: row
                 for row in json.loads(prediction_file.read_text(encoding="utf-8"))
@@ -157,9 +180,20 @@ else:
     columns[2].info("上传模式无 GT Mask")
     columns[3].info("指标需 GT 才能计算")
 
+MODEL_LABELS = {
+    "baseline": "Baseline（B0 弱基线，64px）",
+    "strong_baseline": "Strong Baseline（B1，同主干/同分辨率/同预算）",
+    "improved": "Improved Model（v13）",
+}
+MODEL_PATHS = {
+    "baseline": baseline_path,
+    "strong_baseline": strong_path,
+    "improved": improved_path,
+}
+
 results = {}
 for model_name in selected_models:
-    checkpoint_path = baseline_path if model_name == "baseline" else improved_path
+    checkpoint_path = MODEL_PATHS[model_name]
     if not Path(checkpoint_path).exists():
         st.error(f"权重不存在：{checkpoint_path}")
         continue
@@ -167,21 +201,22 @@ for model_name in selected_models:
         with st.spinner(f"正在运行 {model_name} 模型推理..."):
             model, vocab, config, device = cached_model(checkpoint_path)
             results[model_name] = predict_pair(
-                model, vocab, config, device, image1, image2, threshold
+                model, vocab, config, device, image1, image2,
+                threshold=threshold, beam=beam, length_alpha=length_alpha, tta=tta_mode,
             )
     except Exception as error:
         st.error(f"{model_name} 推理失败：{error}")
 
 for model_name, result in results.items():
     st.divider()
-    st.subheader("Baseline" if model_name == "baseline" else "Improved Model")
+    st.subheader(MODEL_LABELS[model_name])
     st.markdown(
         f'<div class="caption-box"><b>Predicted Caption</b><br>{result["caption"] or "[空描述]"}</div>',
         unsafe_allow_html=True,
     )
     display_columns = st.columns(4)
     display_columns[0].image(
-        result["mask"].astype(np.uint8) * 255, caption="Predicted Mask", use_container_width=True
+        colored_mask(result["mask"], color), caption="Predicted Mask（变化=彩色）", use_container_width=True
     )
     display_columns[1].image(
         overlay_mask(image2, result["mask"], color=color, alpha=alpha),
@@ -203,9 +238,9 @@ for model_name, result in results.items():
             caption="Spatial Attention Heatmap", use_container_width=True,
         )
     else:
-        display_columns[3].info("Baseline 无 Attention 模块")
+        display_columns[3].info("该模型无 Attention 模块")
     if metric_values is not None:
-        labels = ["Precision", "Recall", "F1", "IoU", "BLEU-1", "BLEU-4"]
+        labels = ["Precision", "Recall", "F1", "IoU", "BLEU-1（句级）", "BLEU-4（句级）"]
         keys = ["precision", "recall", "f1", "iou", "bleu1", "bleu4"]
         for start in (0, 3):
             metric_columns = st.columns(3)
@@ -214,12 +249,35 @@ for model_name, result in results.items():
             ):
                 column.metric(label, f"{metric_values[key]:.4f}")
 
-if len(results) > 1 and all("metrics" in result for result in results.values()):
+# §8.2 / §8.6：把 T1、T2、GT 与各模型 Pred Mask 排在同一行，便于横向对比
+if results:
     st.divider()
-    st.subheader("Baseline 与 Improved Model 指标对比")
-    table = []
-    for model_name, result in results.items():
-        table.append({"Model": model_name, **result["metrics"], "Caption": result["caption"]})
-    st.dataframe(pd.DataFrame(table).set_index("Model"), use_container_width=True)
+    st.subheader("检测结果并排对比（T1 / T2 / GT / 各模型 Pred）")
+    panels = [("Image T1", image1), ("Image T2", image2)]
+    if ground_truth is not None:
+        panels.append(("Ground Truth Mask", ground_truth))
+    compare_columns = st.columns(len(panels) + len(results))
+    for column, (label, visual) in zip(compare_columns, panels):
+        column.image(visual, caption=label, use_container_width=True)
+    for column, (model_name, result) in zip(compare_columns[len(panels):], results.items()):
+        column.image(
+            colored_mask(result["mask"], color),
+            caption=f"{MODEL_LABELS[model_name].split('（')[0]} Pred Mask",
+            use_container_width=True,
+        )
 
-st.caption("系统直接调用 checkpoints 中的模型完成推理；没有使用预生成的演示 Mask 或 Caption。")
+if len(results) > 1:
+    st.divider()
+    st.subheader("多模型指标对比（同一阈值、同一解码配置）")
+    if all("metrics" in result for result in results.values()):
+        table = []
+        for model_name, result in results.items():
+            table.append({"Model": MODEL_LABELS[model_name], **result["metrics"], "Caption": result["caption"]})
+        st.dataframe(pd.DataFrame(table).set_index("Model"), use_container_width=True)
+    else:
+        st.info("上传模式没有 GT，无法计算指标；切换到「数据集样本选择」可看到对比表。")
+
+st.caption(
+    "系统直接调用 checkpoints 中的模型完成推理；没有使用预生成的演示 Mask 或 Caption。"
+    f"当前解码：beam={beam}，length_alpha={length_alpha}，TTA={tta}，阈值={threshold:.2f}。"
+)

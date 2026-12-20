@@ -15,7 +15,7 @@
   "checkpoint": "checkpoints\\improved_v9_best.pth",
   "epoch": 6,
   "parameters": 895154,
-  "evaluation_seconds": 64.2983049999998,
+  "evaluation_seconds": 17.448485199998686,
   "image_size": 64,
   "device": "cpu"
 }

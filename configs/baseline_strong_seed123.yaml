@@ -1,0 +1,40 @@
+model_name: baseline_strong
+tag: baseline_strong_s123
+seed: 123
+dataset:
+  image_size: 256
+  max_length: 30
+  min_word_freq: 1
+  mask_mode: multiclass
+  max_train_samples: null
+  max_val_samples: null
+  augment: true
+model:
+  encoder_type: resnet34
+  pretrained: true
+  base_channels: 8
+  embed_dim: 128
+  hidden_dim: 256
+  max_length: 30
+  num_classes: 3
+training:
+  epochs: 60
+  batch_size: 16
+  learning_rate: 0.0004
+  weight_decay: 0.0005
+  optimizer: adamw
+  backbone_lr_scale: 0.3
+  scheduler: cosine
+  warmup_epochs: 4
+  amp: true
+  loss_lambda: 1.0
+  detection_loss: bce_dice
+  aux_weights: []
+  aux_target: input
+  class_weights: [1.0, 2.0, 2.0]
+  threshold: 0.5
+  sweep_threshold: true
+  num_workers: 6
+  num_threads: 8
+evaluation:
+  max_test_samples: null

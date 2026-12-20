@@ -1,102 +1,182 @@
 [
   {
     "index": 1,
-    "sample_id": "test_000059.png",
-    "file": "qualitative_01.png"
+    "sample_id": "test_001411.png",
+    "file": "qualitative_01.png",
+    "bucket": "优秀案例1",
+    "gt_change_ratio": 0.092026,
+    "iou_b1": 0.973,
+    "iou_v13": 0.9697
   },
   {
     "index": 2,
-    "sample_id": "test_000069.png",
-    "file": "qualitative_02.png"
+    "sample_id": "test_001023.png",
+    "file": "qualitative_02.png",
+    "bucket": "优秀案例2",
+    "gt_change_ratio": 0.243958,
+    "iou_b1": 0.9531,
+    "iou_v13": 0.9682
   },
   {
     "index": 3,
-    "sample_id": "test_000073.png",
-    "file": "qualitative_03.png"
+    "sample_id": "test_001490.png",
+    "file": "qualitative_03.png",
+    "bucket": "优秀案例3",
+    "gt_change_ratio": 0.182404,
+    "iou_b1": 0.9512,
+    "iou_v13": 0.9641
   },
   {
     "index": 4,
-    "sample_id": "test_000189.png",
-    "file": "qualitative_04.png"
+    "sample_id": "test_000814.png",
+    "file": "qualitative_04.png",
+    "bucket": "优秀案例4",
+    "gt_change_ratio": 0.126572,
+    "iou_b1": 0.9549,
+    "iou_v13": 0.9633
   },
   {
     "index": 5,
-    "sample_id": "test_000203.png",
-    "file": "qualitative_05.png"
+    "sample_id": "test_000812.png",
+    "file": "qualitative_05.png",
+    "bucket": "优秀案例5",
+    "gt_change_ratio": 0.097107,
+    "iou_b1": 0.9547,
+    "iou_v13": 0.9592
   },
   {
     "index": 6,
-    "sample_id": "test_000221.png",
-    "file": "qualitative_06.png"
+    "sample_id": "test_001602.png",
+    "file": "qualitative_06.png",
+    "bucket": "中位案例1",
+    "gt_change_ratio": 0.311356,
+    "iou_b1": 0.8556,
+    "iou_v13": 0.833
   },
   {
     "index": 7,
-    "sample_id": "test_000241.png",
-    "file": "qualitative_07.png"
+    "sample_id": "test_001221.png",
+    "file": "qualitative_07.png",
+    "bucket": "中位案例2",
+    "gt_change_ratio": 0.591324,
+    "iou_b1": 0.8488,
+    "iou_v13": 0.7958
   },
   {
     "index": 8,
-    "sample_id": "test_000302.png",
-    "file": "qualitative_08.png"
+    "sample_id": "test_001814.png",
+    "file": "qualitative_08.png",
+    "bucket": "中位案例3",
+    "gt_change_ratio": 0.400818,
+    "iou_b1": 0.7696,
+    "iou_v13": 0.7268
   },
   {
     "index": 9,
-    "sample_id": "test_000475.png",
-    "file": "qualitative_09.png"
+    "sample_id": "test_001604.png",
+    "file": "qualitative_09.png",
+    "bucket": "中位案例4",
+    "gt_change_ratio": 0.199554,
+    "iou_b1": 0.5854,
+    "iou_v13": 0.5845
   },
   {
     "index": 10,
-    "sample_id": "test_000521.png",
-    "file": "qualitative_10.png"
+    "sample_id": "test_000773.png",
+    "file": "qualitative_10.png",
+    "bucket": "边界案例1",
+    "gt_change_ratio": 0.00383,
+    "iou_b1": 0.2961,
+    "iou_v13": 0.3573
   },
   {
     "index": 11,
-    "sample_id": "test_000585.png",
-    "file": "qualitative_11.png"
+    "sample_id": "test_001633.png",
+    "file": "qualitative_11.png",
+    "bucket": "边界案例2",
+    "gt_change_ratio": 0.030914,
+    "iou_b1": 0.5131,
+    "iou_v13": 0.4357
   },
   {
     "index": 12,
-    "sample_id": "test_000904.png",
-    "file": "qualitative_12.png"
+    "sample_id": "test_001603.png",
+    "file": "qualitative_12.png",
+    "bucket": "边界案例3",
+    "gt_change_ratio": 0.145355,
+    "iou_b1": 0.4881,
+    "iou_v13": 0.4837
   },
   {
     "index": 13,
-    "sample_id": "test_001177.png",
-    "file": "qualitative_13.png"
+    "sample_id": "test_000068.png",
+    "file": "qualitative_13.png",
+    "bucket": "整块漏检1",
+    "gt_change_ratio": 0.087387,
+    "iou_b1": 0.0,
+    "iou_v13": 0.0
   },
   {
     "index": 14,
-    "sample_id": "test_001275.png",
-    "file": "qualitative_14.png"
+    "sample_id": "test_000092.png",
+    "file": "qualitative_14.png",
+    "bucket": "整块漏检2",
+    "gt_change_ratio": 0.003876,
+    "iou_b1": 0.0,
+    "iou_v13": 0.0
   },
   {
     "index": 15,
-    "sample_id": "test_001388.png",
-    "file": "qualitative_15.png"
+    "sample_id": "test_001422.png",
+    "file": "qualitative_15.png",
+    "bucket": "大面积误检1",
+    "gt_change_ratio": 0.002563,
+    "iou_b1": 0.0,
+    "iou_v13": 0.0
   },
   {
     "index": 16,
-    "sample_id": "test_001531.png",
-    "file": "qualitative_16.png"
+    "sample_id": "test_001804.png",
+    "file": "qualitative_16.png",
+    "bucket": "大面积误检2",
+    "gt_change_ratio": 0.308304,
+    "iou_b1": 0.6957,
+    "iou_v13": 0.6912
   },
   {
     "index": 17,
-    "sample_id": "test_001686.png",
-    "file": "qualitative_17.png"
+    "sample_id": "test_002133.png",
+    "file": "qualitative_17.png",
+    "bucket": "弱变化案例1",
+    "gt_change_ratio": 0.001404,
+    "iou_b1": 0.7653,
+    "iou_v13": 0.7981
   },
   {
     "index": 18,
-    "sample_id": "test_001695.png",
-    "file": "qualitative_18.png"
+    "sample_id": "test_000795.png",
+    "file": "qualitative_18.png",
+    "bucket": "弱变化案例2",
+    "gt_change_ratio": 0.019577,
+    "iou_b1": 0.9094,
+    "iou_v13": 0.8927
   },
   {
     "index": 19,
-    "sample_id": "test_001697.png",
-    "file": "qualitative_19.png"
+    "sample_id": "test_000001.png",
+    "file": "qualitative_19.png",
+    "bucket": "无变化-判对",
+    "gt_change_ratio": 0.0,
+    "iou_b1": 0.0,
+    "iou_v13": 0.0
   },
   {
     "index": 20,
-    "sample_id": "test_002034.png",
-    "file": "qualitative_20.png"
+    "sample_id": "test_001750.png",
+    "file": "qualitative_20.png",
+    "bucket": "无变化-误报",
+    "gt_change_ratio": 0.0,
+    "iou_b1": 0.0,
+    "iou_v13": 0.0
   }
 ]

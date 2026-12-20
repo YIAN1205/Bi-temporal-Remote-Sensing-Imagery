@@ -1,0 +1,79 @@
+{
+  "base": "baseline_strong",
+  "other": "baseline_strong_s123",
+  "samples": 1929,
+  "bootstrap": {
+    "n": 5000,
+    "seed": 42,
+    "ci": "percentile 2.5/97.5"
+  },
+  "note": "Δ 定义为「base − other」的逐样本均值；用于估计仅更换随机种子带来的波动范围。",
+  "metrics": {
+    "iou": {
+      "mean_base": 0.36438873443032166,
+      "mean_other": 0.36709885438215994,
+      "delta": -0.0027101199518381846,
+      "ci_low": -0.005752539235054425,
+      "ci_high": 0.0002957902107803462,
+      "wins": 511,
+      "losses": 404,
+      "win_rate": 55.8,
+      "significant": false
+    },
+    "f1": {
+      "mean_base": 0.40194975141042777,
+      "mean_other": 0.4056562037337193,
+      "delta": -0.0037064523232915765,
+      "ci_low": -0.006999306568705678,
+      "ci_high": -0.00039504042452176283,
+      "wins": 511,
+      "losses": 404,
+      "win_rate": 55.8,
+      "significant": true
+    },
+    "precision": {
+      "mean_base": 0.4204761043359552,
+      "mean_other": 0.4204351279211861,
+      "delta": 4.097641476910537e-05,
+      "ci_low": -0.005017931917909781,
+      "ci_high": 0.005042425534128101,
+      "wins": 611,
+      "losses": 299,
+      "win_rate": 67.1,
+      "significant": false
+    },
+    "recall": {
+      "mean_base": 0.3982904544010842,
+      "mean_other": 0.4047609981057776,
+      "delta": -0.006470543704693426,
+      "ci_low": -0.009709346252996008,
+      "ci_high": -0.003310546937289431,
+      "wins": 350,
+      "losses": 556,
+      "win_rate": 38.6,
+      "significant": true
+    },
+    "bleu1": {
+      "mean_base": 0.8321649230596068,
+      "mean_other": 0.837021510853538,
+      "delta": -0.004856587793931274,
+      "ci_low": -0.011184518449576238,
+      "ci_high": 0.0013906873707671687,
+      "wins": 322,
+      "losses": 356,
+      "win_rate": 47.5,
+      "significant": false
+    },
+    "bleu4": {
+      "mean_base": 0.6586933169930274,
+      "mean_other": 0.6602726071247795,
+      "delta": -0.001579290131752211,
+      "ci_low": -0.008836729402869005,
+      "ci_high": 0.006048284859078319,
+      "wins": 349,
+      "losses": 359,
+      "win_rate": 49.3,
+      "significant": false
+    }
+  }
+}
