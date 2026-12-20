@@ -23,6 +23,7 @@ logs/
 # 本地大文件：不推 GitHub
 portable_demo/
 *.pth
+!checkpoints/deploy/*.pth
 results/masks/
 results/report_assets/_scaled/
 report_v1_*.pdf

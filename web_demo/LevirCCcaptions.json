@@ -1,0 +1,2399 @@
+{
+ "images": [
+  {
+   "filepath": "test",
+   "filename": "test_000001.png",
+   "imgid": 8148,
+   "sentences": [
+    {
+     "tokens": [
+      "there",
+      "is",
+      "no",
+      "difference"
+     ],
+     "raw": " there is no difference .",
+     "imgid": 8148,
+     "sentid": 40740
+    },
+    {
+     "tokens": [
+      "the",
+      "two",
+      "scenes",
+      "seem",
+      "identical"
+     ],
+     "raw": " the two scenes seem identical .",
+     "imgid": 8148,
+     "sentid": 40741
+    },
+    {
+     "tokens": [
+      "the",
+      "scene",
+      "is",
+      "the",
+      "same",
+      "as",
+      "before"
+     ],
+     "raw": " the scene is the same as before .",
+     "imgid": 8148,
+     "sentid": 40742
+    },
+    {
+     "tokens": [
+      "no",
+      "change",
+      "has",
+      "occurred"
+     ],
+     "raw": " no change has occurred .",
+     "imgid": 8148,
+     "sentid": 40743
+    },
+    {
+     "tokens": [
+      "almost",
+      "nothing",
+      "has",
+      "changed"
+     ],
+     "raw": " almost nothing has changed .",
+     "imgid": 8148,
+     "sentid": 40744
+    }
+   ],
+   "split": "test",
+   "changeflag": 0,
+   "sentids": [
+    40740,
+    40741,
+    40742,
+    40743,
+    40744
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_000002.png",
+   "imgid": 8149,
+   "sentences": [
+    {
+     "tokens": [
+      "there",
+      "is",
+      "no",
+      "difference"
+     ],
+     "raw": " there is no difference .",
+     "imgid": 8149,
+     "sentid": 40745
+    },
+    {
+     "tokens": [
+      "the",
+      "two",
+      "scenes",
+      "seem",
+      "identical"
+     ],
+     "raw": " the two scenes seem identical .",
+     "imgid": 8149,
+     "sentid": 40746
+    },
+    {
+     "tokens": [
+      "the",
+      "scene",
+      "is",
+      "the",
+      "same",
+      "as",
+      "before"
+     ],
+     "raw": " the scene is the same as before .",
+     "imgid": 8149,
+     "sentid": 40747
+    },
+    {
+     "tokens": [
+      "no",
+      "change",
+      "has",
+      "occurred"
+     ],
+     "raw": " no change has occurred .",
+     "imgid": 8149,
+     "sentid": 40748
+    },
+    {
+     "tokens": [
+      "almost",
+      "nothing",
+      "has",
+      "changed"
+     ],
+     "raw": " almost nothing has changed .",
+     "imgid": 8149,
+     "sentid": 40749
+    }
+   ],
+   "split": "test",
+   "changeflag": 0,
+   "sentids": [
+    40745,
+    40746,
+    40747,
+    40748,
+    40749
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_000004.png",
+   "imgid": 8151,
+   "sentences": [
+    {
+     "tokens": [
+      "the",
+      "vegetation",
+      "has",
+      "been",
+      "replaced",
+      "by",
+      "a",
+      "road",
+      "and",
+      "many",
+      "villas",
+      "around"
+     ],
+     "raw": " the vegetation has been replaced by a road and many villas around .",
+     "imgid": 8151,
+     "sentid": 40755
+    },
+    {
+     "tokens": [
+      "trees",
+      "are",
+      "removed",
+      "and",
+      "an",
+      "arc",
+      "road",
+      "is",
+      "built",
+      "with",
+      "some",
+      "buildings",
+      "around"
+     ],
+     "raw": " trees are removed and an arc road is built with some buildings around .",
+     "imgid": 8151,
+     "sentid": 40756
+    },
+    {
+     "tokens": [
+      "a",
+      "winding",
+      "road",
+      "is",
+      "built",
+      "and",
+      "many",
+      "houses",
+      "are",
+      "constructed",
+      "beside",
+      "it",
+      "to",
+      "replace",
+      "the",
+      "former",
+      "vegetation"
+     ],
+     "raw": " a winding road is built and many houses are constructed beside it to replace the former vegetation .",
+     "imgid": 8151,
+     "sentid": 40757
+    },
+    {
+     "tokens": [
+      "forest",
+      "is",
+      "taken",
+      "by",
+      "the",
+      "houses",
+      "along",
+      "the",
+      "road"
+     ],
+     "raw": " forest is taken by the houses along the road .",
+     "imgid": 8151,
+     "sentid": 40758
+    },
+    {
+     "tokens": [
+      "the",
+      "former",
+      "forest",
+      "has",
+      "been",
+      "replaced",
+      "by",
+      "a",
+      "residential",
+      "area",
+      "with",
+      "roads",
+      "and",
+      "houses"
+     ],
+     "raw": " the former forest has been replaced by a residential area with roads and houses .",
+     "imgid": 8151,
+     "sentid": 40759
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    40755,
+    40756,
+    40757,
+    40758,
+    40759
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_000017.png",
+   "imgid": 8164,
+   "sentences": [
+    {
+     "tokens": [
+      "a",
+      "road",
+      "appears",
+      "at",
+      "the",
+      "bottom",
+      "and",
+      "many",
+      "houses",
+      "are",
+      "scattered",
+      "replacing",
+      "the",
+      "trees"
+     ],
+     "raw": " a road appears at the bottom and many houses are scattered replacing the trees .",
+     "imgid": 8164,
+     "sentid": 40820
+    },
+    {
+     "tokens": [
+      "trees",
+      "are",
+      "removed",
+      "and",
+      "neatly",
+      "arranged",
+      "residential",
+      "buildings",
+      "with",
+      "a",
+      "circular",
+      "road",
+      "at",
+      "the",
+      "top",
+      "of",
+      "the",
+      "area",
+      "and",
+      "a",
+      "turning",
+      "road",
+      "through",
+      "the",
+      "buildings"
+     ],
+     "raw": " trees are removed and neatly arranged residential buildings with a circular road at the top of the area and a turning road through the buildings .",
+     "imgid": 8164,
+     "sentid": 40821
+    },
+    {
+     "tokens": [
+      "a",
+      "road",
+      "is",
+      "built",
+      "and",
+      "many",
+      "villas",
+      "are",
+      "constructed",
+      "neatly",
+      "on",
+      "both",
+      "sides",
+      "of",
+      "it"
+     ],
+     "raw": " a road is built and many villas are constructed neatly on both sides of it .",
+     "imgid": 8164,
+     "sentid": 40822
+    },
+    {
+     "tokens": [
+      "a",
+      "forest",
+      "is",
+      "built",
+      "into",
+      "residential",
+      "areas",
+      "and",
+      "roads"
+     ],
+     "raw": " a forest is built into residential areas and roads .",
+     "imgid": 8164,
+     "sentid": 40823
+    },
+    {
+     "tokens": [
+      "the",
+      "desert",
+      "has",
+      "turned",
+      "into",
+      "a",
+      "residential",
+      "area",
+      "with",
+      "road",
+      "which",
+      "houses",
+      "are",
+      "built",
+      "alongside"
+     ],
+     "raw": " the desert has turned into a residential area with road which houses are built alongside .",
+     "imgid": 8164,
+     "sentid": 40824
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    40820,
+    40821,
+    40822,
+    40823,
+    40824
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_000020.png",
+   "imgid": 8167,
+   "sentences": [
+    {
+     "tokens": [
+      "several",
+      "houses",
+      "appear",
+      "on",
+      "the",
+      "left",
+      "of",
+      "the",
+      "forest",
+      "clearing"
+     ],
+     "raw": " several houses appear on the left of the forest clearing .",
+     "imgid": 8167,
+     "sentid": 40835
+    },
+    {
+     "tokens": [
+      "some",
+      "trees",
+      "on",
+      "the",
+      "left",
+      "disappear",
+      "and",
+      "some",
+      "houses",
+      "appear",
+      "instead"
+     ],
+     "raw": " some trees on the left disappear and some houses appear instead .",
+     "imgid": 8167,
+     "sentid": 40836
+    },
+    {
+     "tokens": [
+      "several",
+      "houses",
+      "are",
+      "constructed",
+      "on",
+      "the",
+      "bareland",
+      "at",
+      "the",
+      "edge",
+      "of",
+      "the",
+      "scene"
+     ],
+     "raw": " several houses are constructed on the bareland at the edge of the scene .",
+     "imgid": 8167,
+     "sentid": 40837
+    },
+    {
+     "tokens": [
+      "three",
+      "houses",
+      "are",
+      "built",
+      "on",
+      "the",
+      "ground"
+     ],
+     "raw": " three houses are built on the ground .",
+     "imgid": 8167,
+     "sentid": 40838
+    },
+    {
+     "tokens": [
+      "three",
+      "houses",
+      "show",
+      "up",
+      "in",
+      "the",
+      "desert"
+     ],
+     "raw": " three houses show up in the desert .",
+     "imgid": 8167,
+     "sentid": 40839
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    40835,
+    40836,
+    40837,
+    40838,
+    40839
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_000046.png",
+   "imgid": 8186,
+   "sentences": [
+    {
+     "tokens": [
+      "a",
+      "building",
+      "appears",
+      "at",
+      "the",
+      "bareland"
+     ],
+     "raw": " a building appears at the bareland .",
+     "imgid": 8186,
+     "sentid": 40930
+    },
+    {
+     "tokens": [
+      "a",
+      "building",
+      "appears",
+      "on",
+      "the",
+      "bareland",
+      "and",
+      "some",
+      "trees",
+      "are",
+      "removed"
+     ],
+     "raw": " a building appears on the bareland and some trees are removed .",
+     "imgid": 8186,
+     "sentid": 40931
+    },
+    {
+     "tokens": [
+      "a",
+      "building",
+      "has",
+      "appeared",
+      "on",
+      "the",
+      "bareland"
+     ],
+     "raw": " a building has appeared on the bareland .",
+     "imgid": 8186,
+     "sentid": 40932
+    },
+    {
+     "tokens": [
+      "a",
+      "house",
+      "is",
+      "built",
+      "on",
+      "bareland"
+     ],
+     "raw": " a house is built on bareland .",
+     "imgid": 8186,
+     "sentid": 40933
+    },
+    {
+     "tokens": [
+      "a",
+      "house",
+      "shows",
+      "up",
+      "in",
+      "the",
+      "desert"
+     ],
+     "raw": " a house shows up in the desert .",
+     "imgid": 8186,
+     "sentid": 40934
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    40930,
+    40931,
+    40932,
+    40933,
+    40934
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_000262.png",
+   "imgid": 8396,
+   "sentences": [
+    {
+     "tokens": [
+      "a",
+      "road",
+      "and",
+      "a",
+      "circular",
+      "square",
+      "appear",
+      "at",
+      "the",
+      "bottom",
+      "replacing",
+      "some",
+      "plants"
+     ],
+     "raw": " a road and a circular square appear at the bottom replacing some plants .",
+     "imgid": 8396,
+     "sentid": 41980
+    },
+    {
+     "tokens": [
+      "a",
+      "road",
+      "is",
+      "built",
+      "and",
+      "some",
+      "trees",
+      "are",
+      "removed"
+     ],
+     "raw": " a road is built and some trees are removed .",
+     "imgid": 8396,
+     "sentid": 41981
+    },
+    {
+     "tokens": [
+      "a",
+      "road",
+      "has",
+      "been",
+      "built",
+      "and",
+      "the",
+      "trees",
+      "beside",
+      "it",
+      "are",
+      "removed"
+     ],
+     "raw": " a road has been built and the trees beside it are removed .",
+     "imgid": 8396,
+     "sentid": 41982
+    },
+    {
+     "tokens": [
+      "the",
+      "woods",
+      "turn",
+      "into",
+      "concrete"
+     ],
+     "raw": " the woods turn into concrete .",
+     "imgid": 8396,
+     "sentid": 41983
+    },
+    {
+     "tokens": [
+      "half",
+      "of",
+      "the",
+      "plants",
+      "have",
+      "been",
+      "replaced",
+      "by",
+      "bareland",
+      "and",
+      "a",
+      "road"
+     ],
+     "raw": " half of the plants have been replaced by bareland and a road .",
+     "imgid": 8396,
+     "sentid": 41984
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    41980,
+    41981,
+    41982,
+    41983,
+    41984
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_000266.png",
+   "imgid": 8399,
+   "sentences": [
+    {
+     "tokens": [
+      "most",
+      "plants",
+      "have",
+      "been",
+      "replaced",
+      "by",
+      "a",
+      "circular",
+      "road",
+      "and",
+      "several",
+      "villas"
+     ],
+     "raw": " most plants have been replaced by a circular road and several villas .",
+     "imgid": 8399,
+     "sentid": 41995
+    },
+    {
+     "tokens": [
+      "the",
+      "woods",
+      "are",
+      "removed",
+      "and",
+      "a",
+      "circular",
+      "road",
+      "with",
+      "some",
+      "buildings",
+      "around",
+      "is",
+      "built"
+     ],
+     "raw": " the woods are removed and a circular road with some buildings around is built .",
+     "imgid": 8399,
+     "sentid": 41996
+    },
+    {
+     "tokens": [
+      "some",
+      "plants",
+      "are",
+      "removed",
+      "and",
+      "a",
+      "winding",
+      "road",
+      "with",
+      "some",
+      "villas",
+      "on",
+      "both",
+      "sides",
+      "of",
+      "it",
+      "has",
+      "been",
+      "constructed"
+     ],
+     "raw": " some plants are removed and a winding road with some villas on both sides of it has been constructed .",
+     "imgid": 8399,
+     "sentid": 41997
+    },
+    {
+     "tokens": [
+      "trees",
+      "are",
+      "cut",
+      "down",
+      "and",
+      "open",
+      "space",
+      "is",
+      "used",
+      "to",
+      "build",
+      "roads",
+      "and",
+      "houses"
+     ],
+     "raw": " trees are cut down and open space is used to build roads and houses .",
+     "imgid": 8399,
+     "sentid": 41998
+    },
+    {
+     "tokens": [
+      "the",
+      "vegetation",
+      "quantity",
+      "decreases",
+      "a",
+      "lot",
+      "and",
+      "a",
+      "round",
+      "road",
+      "with",
+      "few",
+      "houses",
+      "beside",
+      "shows",
+      "up"
+     ],
+     "raw": " the vegetation quantity decreases a lot and a round road with few houses beside shows up .",
+     "imgid": 8399,
+     "sentid": 41999
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    41995,
+    41996,
+    41997,
+    41998,
+    41999
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_000452.png",
+   "imgid": 8582,
+   "sentences": [
+    {
+     "tokens": [
+      "some",
+      "houses",
+      "appear",
+      "in",
+      "different",
+      "directions",
+      "by",
+      "the",
+      "roads"
+     ],
+     "raw": " some houses appear in different directions by the roads .",
+     "imgid": 8582,
+     "sentid": 42910
+    },
+    {
+     "tokens": [
+      "some",
+      "buildings",
+      "appear",
+      "beside",
+      "the",
+      "cross",
+      "road"
+     ],
+     "raw": " some buildings appear beside the cross road .",
+     "imgid": 8582,
+     "sentid": 42911
+    },
+    {
+     "tokens": [
+      "several",
+      "buildings",
+      "have",
+      "been",
+      "constructed",
+      "beside",
+      "the",
+      "road",
+      "in",
+      "this",
+      "residential",
+      "area"
+     ],
+     "raw": " several buildings have been constructed beside the road in this residential area .",
+     "imgid": 8582,
+     "sentid": 42912
+    },
+    {
+     "tokens": [
+      "four",
+      "houses",
+      "are",
+      "built",
+      "at",
+      "the",
+      "corner",
+      "of",
+      "the",
+      "asphalt",
+      "road"
+     ],
+     "raw": " four houses are built at the corner of the asphalt road .",
+     "imgid": 8582,
+     "sentid": 42913
+    },
+    {
+     "tokens": [
+      "four",
+      "more",
+      "buildings",
+      "appear",
+      "in",
+      "the",
+      "residential",
+      "area"
+     ],
+     "raw": " four more buildings appear in the residential area .",
+     "imgid": 8582,
+     "sentid": 42914
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    42910,
+    42911,
+    42912,
+    42913,
+    42914
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_000453.png",
+   "imgid": 8583,
+   "sentences": [
+    {
+     "tokens": [
+      "a",
+      "line",
+      "of",
+      "villas",
+      "appears",
+      "on",
+      "the",
+      "right"
+     ],
+     "raw": " a line of villas appears on the right .",
+     "imgid": 8583,
+     "sentid": 42915
+    },
+    {
+     "tokens": [
+      "some",
+      "plants",
+      "on",
+      "the",
+      "left",
+      "are",
+      "removed",
+      "and",
+      "a",
+      "row",
+      "of",
+      "houses",
+      "appears"
+     ],
+     "raw": " some plants on the left are removed and a row of houses appears .",
+     "imgid": 8583,
+     "sentid": 42916
+    },
+    {
+     "tokens": [
+      "a",
+      "row",
+      "of",
+      "houses",
+      "has",
+      "been",
+      "built",
+      "at",
+      "the",
+      "edge",
+      "of",
+      "the",
+      "scene"
+     ],
+     "raw": " a row of houses has been built at the edge of the scene .",
+     "imgid": 8583,
+     "sentid": 42917
+    },
+    {
+     "tokens": [
+      "three",
+      "same",
+      "villas",
+      "appear",
+      "on",
+      "the",
+      "right",
+      "side",
+      "of",
+      "the",
+      "scene"
+     ],
+     "raw": " three same villas appear on the right side of the scene .",
+     "imgid": 8583,
+     "sentid": 42918
+    },
+    {
+     "tokens": [
+      "a",
+      "row",
+      "of",
+      "houses",
+      "replaces",
+      "some",
+      "of",
+      "the",
+      "plants"
+     ],
+     "raw": " a row of houses replaces some of the plants .",
+     "imgid": 8583,
+     "sentid": 42919
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    42915,
+    42916,
+    42917,
+    42918,
+    42919
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_000598.png",
+   "imgid": 8724,
+   "sentences": [
+    {
+     "tokens": [
+      "two",
+      "roads",
+      "have",
+      "been",
+      "built",
+      "and",
+      "some",
+      "bungalows",
+      "are",
+      "scattered"
+     ],
+     "raw": " two roads have been built and some bungalows are scattered .",
+     "imgid": 8724,
+     "sentid": 43620
+    },
+    {
+     "tokens": [
+      "two",
+      "turning",
+      "roads",
+      "appears",
+      "at",
+      "the",
+      "top",
+      "and",
+      "the",
+      "bottom",
+      "of",
+      "the",
+      "scene",
+      "and",
+      "villas",
+      "are",
+      "built",
+      "along",
+      "the",
+      "roads",
+      "and",
+      "in",
+      "the",
+      "left",
+      "area",
+      "of",
+      "the",
+      "scene"
+     ],
+     "raw": " two turning roads appears at the top and the bottom of the scene and villas are built along the roads and in the left area of the scene .",
+     "imgid": 8724,
+     "sentid": 43621
+    },
+    {
+     "tokens": [
+      "many",
+      "villas",
+      "are",
+      "constructed",
+      "on",
+      "the",
+      "bareland",
+      "near",
+      "the",
+      "road"
+     ],
+     "raw": " many villas are constructed on the bareland near the road .",
+     "imgid": 8724,
+     "sentid": 43622
+    },
+    {
+     "tokens": [
+      "many",
+      "new",
+      "villas",
+      "are",
+      "built",
+      "at",
+      "the",
+      "corners",
+      "of",
+      "the",
+      "roads"
+     ],
+     "raw": " many new villas are built at the corners of the roads .",
+     "imgid": 8724,
+     "sentid": 43623
+    },
+    {
+     "tokens": [
+      "new",
+      "roads",
+      "and",
+      "massive",
+      "buildings",
+      "appear",
+      "in",
+      "the",
+      "desert"
+     ],
+     "raw": " new roads and massive buildings appear in the desert .",
+     "imgid": 8724,
+     "sentid": 43624
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    43620,
+    43621,
+    43622,
+    43623,
+    43624
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_000711.png",
+   "imgid": 8835,
+   "sentences": [
+    {
+     "tokens": [
+      "some",
+      "houses",
+      "and",
+      "roads",
+      "replace",
+      "the",
+      "vegetation"
+     ],
+     "raw": " some houses and roads replace the vegetation .",
+     "imgid": 8835,
+     "sentid": 44175
+    },
+    {
+     "tokens": [
+      "the",
+      "forest",
+      "disappears",
+      "and",
+      "many",
+      "houses",
+      "and",
+      "roads",
+      "are",
+      "built"
+     ],
+     "raw": " the forest disappears and many houses and roads are built .",
+     "imgid": 8835,
+     "sentid": 44176
+    },
+    {
+     "tokens": [
+      "four",
+      "rows",
+      "of",
+      "houses",
+      "have",
+      "been",
+      "constructed",
+      "on",
+      "bareland"
+     ],
+     "raw": " four rows of houses have been constructed on bareland .",
+     "imgid": 8835,
+     "sentid": 44177
+    },
+    {
+     "tokens": [
+      "two",
+      "roads",
+      "appear",
+      "and",
+      "several",
+      "buildings",
+      "are",
+      "built",
+      "near",
+      "roads"
+     ],
+     "raw": " two roads appear and several buildings are built near roads .",
+     "imgid": 8835,
+     "sentid": 44178
+    },
+    {
+     "tokens": [
+      "several",
+      "roads",
+      "and",
+      "rows",
+      "of",
+      "houses",
+      "are",
+      "built",
+      "to",
+      "replace",
+      "the",
+      "forest"
+     ],
+     "raw": " several roads and rows of houses are built to replace the forest .",
+     "imgid": 8835,
+     "sentid": 44179
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    44175,
+    44176,
+    44177,
+    44178,
+    44179
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_000793.png",
+   "imgid": 8909,
+   "sentences": [
+    {
+     "tokens": [
+      "some",
+      "houses",
+      "and",
+      "roads",
+      "appear"
+     ],
+     "raw": " some houses and roads appear .",
+     "imgid": 8909,
+     "sentid": 44545
+    },
+    {
+     "tokens": [
+      "some",
+      "detached",
+      "houses",
+      "and",
+      "roads",
+      "are",
+      "constructed",
+      "on",
+      "the",
+      "bareland"
+     ],
+     "raw": " some detached houses and roads are constructed on the bareland .",
+     "imgid": 8909,
+     "sentid": 44546
+    },
+    {
+     "tokens": [
+      "certain",
+      "buildings",
+      "appear"
+     ],
+     "raw": " certain buildings appear .",
+     "imgid": 8909,
+     "sentid": 44547
+    },
+    {
+     "tokens": [
+      "several",
+      "roads",
+      "and",
+      "four",
+      "buildings",
+      "appear"
+     ],
+     "raw": " several roads and four buildings appear .",
+     "imgid": 8909,
+     "sentid": 44548
+    },
+    {
+     "tokens": [
+      "some",
+      "concrete",
+      "roads",
+      "and",
+      "scattered",
+      "houses",
+      "are",
+      "built",
+      "on",
+      "bareland"
+     ],
+     "raw": " some concrete roads and scattered houses are built on bareland .",
+     "imgid": 8909,
+     "sentid": 44549
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    44545,
+    44546,
+    44547,
+    44548,
+    44549
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_000937.png",
+   "imgid": 9040,
+   "sentences": [
+    {
+     "tokens": [
+      "there",
+      "is",
+      "no",
+      "difference"
+     ],
+     "raw": " there is no difference .",
+     "imgid": 9040,
+     "sentid": 45200
+    },
+    {
+     "tokens": [
+      "the",
+      "two",
+      "scenes",
+      "seem",
+      "identical"
+     ],
+     "raw": " the two scenes seem identical .",
+     "imgid": 9040,
+     "sentid": 45201
+    },
+    {
+     "tokens": [
+      "the",
+      "scene",
+      "is",
+      "the",
+      "same",
+      "as",
+      "before"
+     ],
+     "raw": " the scene is the same as before .",
+     "imgid": 9040,
+     "sentid": 45202
+    },
+    {
+     "tokens": [
+      "no",
+      "change",
+      "has",
+      "occurred"
+     ],
+     "raw": " no change has occurred .",
+     "imgid": 9040,
+     "sentid": 45203
+    },
+    {
+     "tokens": [
+      "almost",
+      "nothing",
+      "has",
+      "changed"
+     ],
+     "raw": " almost nothing has changed .",
+     "imgid": 9040,
+     "sentid": 45204
+    }
+   ],
+   "split": "test",
+   "changeflag": 0,
+   "sentids": [
+    45200,
+    45201,
+    45202,
+    45203,
+    45204
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_001104.png",
+   "imgid": 9193,
+   "sentences": [
+    {
+     "tokens": [
+      "some",
+      "roads",
+      "and",
+      "houses",
+      "are",
+      "built",
+      "on",
+      "bareland"
+     ],
+     "raw": " some roads and houses are built on bareland .",
+     "imgid": 9193,
+     "sentid": 45965
+    },
+    {
+     "tokens": [
+      "many",
+      "detached",
+      "houses",
+      "appear",
+      "beside",
+      "the",
+      "newly",
+      "built",
+      "road",
+      "on",
+      "the",
+      "bareland"
+     ],
+     "raw": " many detached houses appear beside the newly built road on the bareland .",
+     "imgid": 9193,
+     "sentid": 45966
+    },
+    {
+     "tokens": [
+      "a",
+      "crossing",
+      "and",
+      "many",
+      "houses",
+      "are",
+      "built",
+      "on",
+      "bareland"
+     ],
+     "raw": " a crossing and many houses are built on bareland .",
+     "imgid": 9193,
+     "sentid": 45967
+    },
+    {
+     "tokens": [
+      "several",
+      "roads",
+      "appear",
+      "and",
+      "several",
+      "buildings",
+      "are",
+      "built",
+      "near",
+      "roads"
+     ],
+     "raw": " several roads appear and several buildings are built near roads .",
+     "imgid": 9193,
+     "sentid": 45968
+    },
+    {
+     "tokens": [
+      "some",
+      "concrete",
+      "roads",
+      "and",
+      "houses",
+      "are",
+      "built",
+      "in",
+      "the",
+      "clearing"
+     ],
+     "raw": " some concrete roads and houses are built in the clearing .",
+     "imgid": 9193,
+     "sentid": 45969
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    45965,
+    45966,
+    45967,
+    45968,
+    45969
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_001250.png",
+   "imgid": 9332,
+   "sentences": [
+    {
+     "tokens": [
+      "some",
+      "new",
+      "houses",
+      "are",
+      "added",
+      "along",
+      "the",
+      "roads"
+     ],
+     "raw": " some new houses are added along the roads .",
+     "imgid": 9332,
+     "sentid": 46660
+    },
+    {
+     "tokens": [
+      "some",
+      "houses",
+      "are",
+      "constructed",
+      "beside",
+      "the",
+      "road",
+      "on",
+      "the",
+      "bareland"
+     ],
+     "raw": " some houses are constructed beside the road on the bareland .",
+     "imgid": 9332,
+     "sentid": 46661
+    },
+    {
+     "tokens": [
+      "some",
+      "buildings",
+      "are",
+      "built",
+      "in",
+      "the",
+      "residential",
+      "area"
+     ],
+     "raw": " some buildings are built in the residential area .",
+     "imgid": 9332,
+     "sentid": 46662
+    },
+    {
+     "tokens": [
+      "several",
+      "buildings",
+      "have",
+      "been",
+      "built"
+     ],
+     "raw": " several buildings have been built .",
+     "imgid": 9332,
+     "sentid": 46663
+    },
+    {
+     "tokens": [
+      "several",
+      "houses",
+      "are",
+      "added",
+      "to",
+      "the",
+      "original",
+      "clearing"
+     ],
+     "raw": " several houses are added to the original clearing .",
+     "imgid": 9332,
+     "sentid": 46664
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    46660,
+    46661,
+    46662,
+    46663,
+    46664
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_001269.png",
+   "imgid": 9351,
+   "sentences": [
+    {
+     "tokens": [
+      "many",
+      "houses",
+      "are",
+      "built",
+      "along",
+      "the",
+      "roads"
+     ],
+     "raw": " many houses are built along the roads .",
+     "imgid": 9351,
+     "sentid": 46755
+    },
+    {
+     "tokens": [
+      "many",
+      "detached",
+      "houses",
+      "and",
+      "are",
+      "constructed",
+      "beside",
+      "the",
+      "road",
+      "on",
+      "the",
+      "bareland"
+     ],
+     "raw": " many detached houses and are constructed beside the road on the bareland .",
+     "imgid": 9351,
+     "sentid": 46756
+    },
+    {
+     "tokens": [
+      "many",
+      "houses",
+      "are",
+      "built",
+      "at",
+      "the",
+      "top",
+      "corner"
+     ],
+     "raw": " many houses are built at the top corner .",
+     "imgid": 9351,
+     "sentid": 46757
+    },
+    {
+     "tokens": [
+      "several",
+      "buildings",
+      "are",
+      "built",
+      "near",
+      "roads"
+     ],
+     "raw": " several buildings are built near roads .",
+     "imgid": 9351,
+     "sentid": 46758
+    },
+    {
+     "tokens": [
+      "some",
+      "houses",
+      "have",
+      "been",
+      "erected",
+      "in",
+      "the",
+      "clearing"
+     ],
+     "raw": " some houses have been erected in the clearing .",
+     "imgid": 9351,
+     "sentid": 46759
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    46755,
+    46756,
+    46757,
+    46758,
+    46759
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_001294.png",
+   "imgid": 9371,
+   "sentences": [
+    {
+     "tokens": [
+      "a",
+      "field",
+      "with",
+      "three",
+      "houses",
+      "and",
+      "some",
+      "facilities",
+      "appears",
+      "on",
+      "the",
+      "grass",
+      "on",
+      "the",
+      "right"
+     ],
+     "raw": " a field with three houses and some facilities appears on the grass on the right .",
+     "imgid": 9371,
+     "sentid": 46855
+    },
+    {
+     "tokens": [
+      "three",
+      "small",
+      "buildings",
+      "surrounded",
+      "by",
+      "the",
+      "enclosing",
+      "wall",
+      "appear",
+      "on",
+      "the",
+      "bare",
+      "ground",
+      "on",
+      "the",
+      "bare",
+      "ground"
+     ],
+     "raw": " three small buildings surrounded by the enclosing wall appear on the bare ground on the bare ground .",
+     "imgid": 9371,
+     "sentid": 46856
+    },
+    {
+     "tokens": [
+      "an",
+      "electric",
+      "plant",
+      "is",
+      "built",
+      "in",
+      "the",
+      "middle",
+      "of",
+      "the",
+      "scene"
+     ],
+     "raw": " an electric plant is built in the middle of the scene .",
+     "imgid": 9371,
+     "sentid": 46857
+    },
+    {
+     "tokens": [
+      "some",
+      "buildings",
+      "are",
+      "built",
+      "on",
+      "the",
+      "bareland",
+      "in",
+      "the",
+      "middle",
+      "and",
+      "a",
+      "road",
+      "at",
+      "the",
+      "top",
+      "corner",
+      "disappears"
+     ],
+     "raw": " some buildings are built on the bareland in the middle and a road at the top corner disappears .",
+     "imgid": 9371,
+     "sentid": 46858
+    },
+    {
+     "tokens": [
+      "several",
+      "small",
+      "buildings",
+      "have",
+      "been",
+      "built",
+      "in",
+      "the",
+      "clearing"
+     ],
+     "raw": " several small buildings have been built in the clearing .",
+     "imgid": 9371,
+     "sentid": 46859
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    46855,
+    46856,
+    46857,
+    46858,
+    46859
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_001303.png",
+   "imgid": 9380,
+   "sentences": [
+    {
+     "tokens": [
+      "the",
+      "three",
+      "rows",
+      "of",
+      "buildings",
+      "on",
+      "the",
+      "lower-left",
+      "disappear",
+      "and",
+      "a",
+      "parking",
+      "lot",
+      "with",
+      "many",
+      "vehicles",
+      "appears"
+     ],
+     "raw": " the three rows of buildings on the lower-left disappear and a parking lot with many vehicles appears .",
+     "imgid": 9380,
+     "sentid": 46900
+    },
+    {
+     "tokens": [
+      "the",
+      "former",
+      "long",
+      "buildings",
+      "are",
+      "replaced",
+      "by",
+      "a",
+      "parking",
+      "lot"
+     ],
+     "raw": " the former long buildings are replaced by a parking lot .",
+     "imgid": 9380,
+     "sentid": 46901
+    },
+    {
+     "tokens": [
+      "a",
+      "parking",
+      "lot",
+      "replaces",
+      "some",
+      "large",
+      "buildings"
+     ],
+     "raw": " a parking lot replaces some large buildings .",
+     "imgid": 9380,
+     "sentid": 46902
+    },
+    {
+     "tokens": [
+      "the",
+      "buildings",
+      "are",
+      "replaced",
+      "by",
+      "a",
+      "parking",
+      "lot",
+      "at",
+      "the",
+      "bottom"
+     ],
+     "raw": " the buildings are replaced by a parking lot at the bottom .",
+     "imgid": 9380,
+     "sentid": 46903
+    },
+    {
+     "tokens": [
+      "some",
+      "buildings",
+      "disappear",
+      "and",
+      "a",
+      "large",
+      "parking",
+      "lot",
+      "is",
+      "built"
+     ],
+     "raw": " some buildings disappear and a large parking lot is built .",
+     "imgid": 9380,
+     "sentid": 46904
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    46900,
+    46901,
+    46902,
+    46903,
+    46904
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_001466.png",
+   "imgid": 9490,
+   "sentences": [
+    {
+     "tokens": [
+      "a",
+      "crossroad",
+      "and",
+      "houses",
+      "appear",
+      "on",
+      "the",
+      "wasteland",
+      "on",
+      "the",
+      "upper",
+      "left"
+     ],
+     "raw": " a crossroad and houses appear on the wasteland on the upper left .",
+     "imgid": 9490,
+     "sentid": 47450
+    },
+    {
+     "tokens": [
+      "more",
+      "houses",
+      "and",
+      "roads",
+      "appear",
+      "at",
+      "the",
+      "edge",
+      "of",
+      "the",
+      "residential",
+      "area"
+     ],
+     "raw": " more houses and roads appear at the edge of the residential area .",
+     "imgid": 9490,
+     "sentid": 47451
+    },
+    {
+     "tokens": [
+      "some",
+      "roads",
+      "and",
+      "houses",
+      "appear",
+      "at",
+      "the",
+      "top",
+      "left",
+      "corner",
+      "of",
+      "the",
+      "scene"
+     ],
+     "raw": " some roads and houses appear at the top left corner of the scene .",
+     "imgid": 9490,
+     "sentid": 47452
+    },
+    {
+     "tokens": [
+      "some",
+      "roads",
+      "with",
+      "houses",
+      "around",
+      "at",
+      "the",
+      "top",
+      "corner"
+     ],
+     "raw": " some roads with houses around at the top corner .",
+     "imgid": 9490,
+     "sentid": 47453
+    },
+    {
+     "tokens": [
+      "two",
+      "intersecting",
+      "roads",
+      "and",
+      "some",
+      "houses",
+      "are",
+      "built",
+      "to",
+      "replace",
+      "a",
+      "row",
+      "of",
+      "trees"
+     ],
+     "raw": " two intersecting roads and some houses are built to replace a row of trees .",
+     "imgid": 9490,
+     "sentid": 47454
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    47450,
+    47451,
+    47452,
+    47453,
+    47454
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_001489.png",
+   "imgid": 9504,
+   "sentences": [
+    {
+     "tokens": [
+      "the",
+      "woods",
+      "become",
+      "denser",
+      "and",
+      "two",
+      "roads",
+      "appear",
+      "on",
+      "the",
+      "upper",
+      "right"
+     ],
+     "raw": " the woods become denser and two roads appear on the upper right .",
+     "imgid": 9504,
+     "sentid": 47520
+    },
+    {
+     "tokens": [
+      "two",
+      "roads",
+      "appear",
+      "among",
+      "the",
+      "plants"
+     ],
+     "raw": " two roads appear among the plants .",
+     "imgid": 9504,
+     "sentid": 47521
+    },
+    {
+     "tokens": [
+      "a",
+      "road",
+      "appears",
+      "at",
+      "the",
+      "top",
+      "right",
+      "corner",
+      "of",
+      "the",
+      "scene"
+     ],
+     "raw": " a road appears at the top right corner of the scene .",
+     "imgid": 9504,
+     "sentid": 47522
+    },
+    {
+     "tokens": [
+      "two",
+      "straight",
+      "roads",
+      "are",
+      "built",
+      "at",
+      "the",
+      "top",
+      "parallel"
+     ],
+     "raw": " two straight roads are built at the top parallel .",
+     "imgid": 9504,
+     "sentid": 47523
+    },
+    {
+     "tokens": [
+      "two",
+      "concrete",
+      "roads",
+      "are",
+      "built",
+      "and",
+      "the",
+      "vegetation",
+      "on",
+      "this",
+      "land",
+      "has",
+      "increased"
+     ],
+     "raw": " two concrete roads are built and the vegetation on this land has increased .",
+     "imgid": 9504,
+     "sentid": 47524
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    47520,
+    47521,
+    47522,
+    47523,
+    47524
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_001669.png",
+   "imgid": 9640,
+   "sentences": [
+    {
+     "tokens": [
+      "the",
+      "vegetation",
+      "becomes",
+      "denser",
+      "and",
+      "lush",
+      "and",
+      "several",
+      "houses",
+      "appear",
+      "in",
+      "the",
+      "lower-left"
+     ],
+     "raw": " the vegetation becomes denser and lush and several houses appear in the lower-left .",
+     "imgid": 9640,
+     "sentid": 48200
+    },
+    {
+     "tokens": [
+      "some",
+      "buildings",
+      "appear",
+      "at",
+      "the",
+      "corner",
+      "of",
+      "the",
+      "desert"
+     ],
+     "raw": " some buildings appear at the corner of the desert .",
+     "imgid": 9640,
+     "sentid": 48201
+    },
+    {
+     "tokens": [
+      "a",
+      "row",
+      "of",
+      "houses",
+      "is",
+      "built",
+      "in",
+      "the",
+      "bottom",
+      "left",
+      "and",
+      "the",
+      "woods",
+      "are",
+      "removed"
+     ],
+     "raw": " a row of houses is built in the bottom left and the woods are removed .",
+     "imgid": 9640,
+     "sentid": 48202
+    },
+    {
+     "tokens": [
+      "some",
+      "houses",
+      "appear",
+      "in",
+      "the",
+      "lower-left",
+      "corner",
+      "of",
+      "the",
+      "scene"
+     ],
+     "raw": " some houses appear in the lower-left corner of the scene .",
+     "imgid": 9640,
+     "sentid": 48203
+    },
+    {
+     "tokens": [
+      "some",
+      "buildings",
+      "are",
+      "constructed",
+      "at",
+      "the",
+      "bottom",
+      "left",
+      "corner"
+     ],
+     "raw": " some buildings are constructed at the bottom left corner .",
+     "imgid": 9640,
+     "sentid": 48204
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    48200,
+    48201,
+    48202,
+    48203,
+    48204
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_002019.png",
+   "imgid": 9960,
+   "sentences": [
+    {
+     "tokens": [
+      "several",
+      "rows",
+      "of",
+      "houses",
+      "appear",
+      "on",
+      "the",
+      "wasteland",
+      "on",
+      "both",
+      "sides",
+      "of",
+      "the",
+      "roads"
+     ],
+     "raw": " several rows of houses appear on the wasteland on both sides of the roads .",
+     "imgid": 9960,
+     "sentid": 49800
+    },
+    {
+     "tokens": [
+      "massive",
+      "houses",
+      "appear",
+      "along",
+      "the",
+      "roads",
+      "in",
+      "the",
+      "desert"
+     ],
+     "raw": " massive houses appear along the roads in the desert .",
+     "imgid": 9960,
+     "sentid": 49801
+    },
+    {
+     "tokens": [
+      "rows",
+      "of",
+      "houses",
+      "are",
+      "built",
+      "along",
+      "the",
+      "roads",
+      "on",
+      "both",
+      "sides"
+     ],
+     "raw": " rows of houses are built along the roads on both sides .",
+     "imgid": 9960,
+     "sentid": 49802
+    },
+    {
+     "tokens": [
+      "many",
+      "houses",
+      "are",
+      "built",
+      "in",
+      "the",
+      "street",
+      "blocks"
+     ],
+     "raw": " many houses are built in the street blocks .",
+     "imgid": 9960,
+     "sentid": 49803
+    },
+    {
+     "tokens": [
+      "many",
+      "completed",
+      "villas",
+      "appear",
+      "around",
+      "the",
+      "roads"
+     ],
+     "raw": " many completed villas appear around the roads .",
+     "imgid": 9960,
+     "sentid": 49804
+    }
+   ],
+   "split": "test",
+   "changeflag": 1,
+   "sentids": [
+    49800,
+    49801,
+    49802,
+    49803,
+    49804
+   ]
+  },
+  {
+   "filepath": "test",
+   "filename": "test_002054.png",
+   "imgid": 9995,
+   "sentences": [
+    {
+     "tokens": [
+      "there",
+      "is",
+      "no",
+      "difference"
+     ],
+     "raw": " there is no difference .",
+     "imgid": 9995,
+     "sentid": 49975
+    },
+    {
+     "tokens": [
+      "the",
+      "two",
+      "scenes",
+      "seem",
+      "identical"
+     ],
+     "raw": " the two scenes seem identical .",
+     "imgid": 9995,
+     "sentid": 49976
+    },
+    {
+     "tokens": [
+      "the",
+      "scene",
+      "is",
+      "the",
+      "same",
+      "as",
+      "before"
+     ],
+     "raw": " the scene is the same as before .",
+     "imgid": 9995,
+     "sentid": 49977
+    },
+    {
+     "tokens": [
+      "no",
+      "change",
+      "has",
+      "occurred"
+     ],
+     "raw": " no change has occurred .",
+     "imgid": 9995,
+     "sentid": 49978
+    },
+    {
+     "tokens": [
+      "almost",
+      "nothing",
+      "has",
+      "changed"
+     ],
+     "raw": " almost nothing has changed .",
+     "imgid": 9995,
+     "sentid": 49979
+    }
+   ],
+   "split": "test",
+   "changeflag": 0,
+   "sentids": [
+    49975,
+    49976,
+    49977,
+    49978,
+    49979
+   ]
+  }
+ ]
+}

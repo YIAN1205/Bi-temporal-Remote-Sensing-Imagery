@@ -311,7 +311,9 @@ streamlit run visualization/app.py
 
 系统直接加载权重并运行网络，不使用预生成 Mask 或 Caption 替代推理；B0 是 64px 模型，面板会按各自 checkpoint 的 `image_size` 预处理。上传模式没有 GT 时不计算指标。
 
-> 复现提示：`streamlit` 需单独安装（`pip install "streamlit>=1.32"`）；首次构建 ResNet34 会读取 `torchvision` 预训练权重（有本地缓存则离线可用，随后立即被 checkpoint 覆盖）。
+> 复现提示：`streamlit` 需单独安装（`pip install "streamlit>=1.32"`）；推理加载权重时关闭了 `pretrained` 初始化，不再联网下载 ImageNet 主干（权重完全来自 checkpoint）。
+
+> 在线演示（Streamlit Cloud 等）：仓库内置 `web_demo/`（24 个 test 样本：12 正确 + 12 失败）与 `checkpoints/deploy/`（B0/B1/v13 的 fp16 精简权重，约 115MB）。当本地 `LEVIR-MCI-dataset/` 或完整权重不存在时，app 自动回退到这两份资源；本地存在时仍优先使用全量数据与 fp32 完整权重。
 
 ## 8. 项目结构
 

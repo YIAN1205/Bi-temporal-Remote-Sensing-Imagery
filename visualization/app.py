@@ -12,6 +12,27 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+LOCAL_DATA_ROOT = PROJECT_ROOT / "LEVIR-MCI-dataset"
+BUNDLED_DATA_ROOT = PROJECT_ROOT / "web_demo"
+
+
+def default_data_root():
+    """本地完整数据可用时用完整数据；部署到 Streamlit Cloud 等环境时退回内置子集。"""
+    configured = os.environ.get("LEVIR_MCI_ROOT")
+    if configured:
+        return configured
+    if (LOCAL_DATA_ROOT / "LevirCCcaptions.json").exists():
+        return str(LOCAL_DATA_ROOT)
+    return str(BUNDLED_DATA_ROOT)
+
+
+def default_checkpoint(filename, deploy_filename):
+    """优先使用本地完整 fp32 权重；仓库/云端环境改用 deploy 下的 fp16 精简权重。"""
+    local = PROJECT_ROOT / "checkpoints" / filename
+    if local.exists():
+        return str(local)
+    return str(PROJECT_ROOT / "checkpoints" / "deploy" / deploy_filename)
+
 from evaluate import detection_metrics, sentence_bleu
 from visualization.inference import load_trained_model, predict_pair
 from visualization.visualization_utils import (
@@ -60,20 +81,30 @@ def hex_color(value):
 
 with st.sidebar:
     st.header("模型与输入设置")
-    data_root = st.text_input(
-        "LEVIR-MCI 数据目录",
-        os.environ.get("LEVIR_MCI_ROOT", str(PROJECT_ROOT / "LEVIR-MCI-dataset")),
-    )
+    data_root = st.text_input("LEVIR-MCI 数据目录", default_data_root())
+    try:
+        bundled_mode = Path(data_root).expanduser().resolve() == BUNDLED_DATA_ROOT.resolve()
+    except OSError:
+        bundled_mode = False
+    if bundled_mode:
+        st.info(
+            "当前使用仓库内置的在线演示子集 web_demo/（24 个 test 样本：12 个正确 + 12 个失败），"
+            "完整 1,929 个 test 样本请把数据目录指向本地 LEVIR-MCI-dataset。"
+        )
     baseline_path = st.text_input(
-        "Baseline 权重（B0 弱基线）", str(PROJECT_ROOT / "checkpoints" / "baseline_best.pth")
+        "Baseline 权重（B0 弱基线）",
+        default_checkpoint("baseline_best.pth", "baseline_fp16.pth"),
     )
     strong_path = st.text_input(
         "Strong Baseline 权重（B1 公平基线）",
-        str(PROJECT_ROOT / "checkpoints" / "baseline_strong_best.pth"),
+        default_checkpoint("baseline_strong_best.pth", "baseline_strong_fp16.pth"),
     )
     improved_path = st.text_input(
-        "Improved 权重（v13）", str(PROJECT_ROOT / "checkpoints" / "improved_v13_best.pth")
+        "Improved 权重（v13）",
+        default_checkpoint("improved_v13_best.pth", "improved_v13_fp16.pth"),
     )
+    if not (PROJECT_ROOT / "checkpoints" / "improved_v13_best.pth").exists():
+        st.caption("当前使用 checkpoints/deploy 下的 fp16 精简权重（与本地完整权重推理结果一致）。")
     selected_models = st.multiselect(
         "同时显示的模型",
         ["baseline", "strong_baseline", "improved"],
@@ -123,7 +154,10 @@ if input_mode == "数据集样本选择":
                 return detection_correct and row["bleu1"] >= 0.5
             records = [r for r in records if is_correct(r) == (filter_name == "Only Correct Samples")]
         if not records:
-            st.warning("当前筛选条件下没有样本。")
+            if bundled_mode and split != "test":
+                st.warning("在线演示子集只包含 test 划分的 24 个样本，请把侧栏「数据划分」切回 test。")
+            else:
+                st.warning("当前筛选条件下没有样本，可切换「案例筛选」查看其他示例。")
             st.stop()
         if "sample_position" not in st.session_state:
             st.session_state.sample_position = next(

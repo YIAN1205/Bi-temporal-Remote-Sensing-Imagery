@@ -15,12 +15,18 @@ from models import build_model
 
 
 def load_trained_model(checkpoint_path, vocab_path=None, device=None):
-    device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
+    if device is None:
+        device = "cuda" if torch.cuda.is_available() and torch.cuda.device_count() > 0 else "cpu"
+    device = torch.device(device)
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
     vocab_path = vocab_path or PROJECT_ROOT / "checkpoints" / "vocab.json"
     vocab = Vocabulary.load(vocab_path)
+    model_kwargs = dict(checkpoint["model_kwargs"])
+    if "pretrained" in model_kwargs:
+        # 主干权重随后由 checkpoint 完整覆盖，推理时无需初始化/下载 ImageNet 预训练权重
+        model_kwargs["pretrained"] = False
     model = build_model(
-        checkpoint["model_name"], vocab_size=len(vocab), **checkpoint["model_kwargs"]
+        checkpoint["model_name"], vocab_size=len(vocab), **model_kwargs
     ).to(device)
     model.load_state_dict(checkpoint["model_state"])
     model.eval()
