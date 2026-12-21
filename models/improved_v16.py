@@ -96,7 +96,8 @@ class ImprovedV16(nn.Module):
             "mask_logits": mask_logits,
             "aux_logits": aux_logits,
             "visual": tokens,
-            "attention": attentions[-1],
+            # 与 v13 同口径：可视化取 1/8 尺度注意力（32×32）
+            "attention": attentions[1],
         }
         if caption_ids is not None:
             outputs["caption_logits"] = self.captioner(tokens, caption_ids)

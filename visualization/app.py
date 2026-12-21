@@ -269,7 +269,7 @@ for model_name, result in results.items():
     if result["attention"] is not None:
         display_columns[3].image(
             attention_heatmap(image2, result["attention"]),
-            caption="Spatial Attention Heatmap", use_container_width=True,
+            caption="Spatial Attention Heatmap（1/8 尺度）", use_container_width=True,
         )
     else:
         display_columns[3].info("该模型无 Attention 模块")

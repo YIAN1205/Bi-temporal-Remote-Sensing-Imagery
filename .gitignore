@@ -27,3 +27,6 @@ portable_demo/
 results/masks/
 results/report_assets/_scaled/
 report_v1_*.pdf
+
+# 临时审计预览图（体积大）
+results/attention_audit/*.png

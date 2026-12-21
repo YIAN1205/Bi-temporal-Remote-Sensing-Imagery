@@ -305,11 +305,13 @@ streamlit run visualization/app.py
 5. IoU、F1、BLEU-1（句级）、BLEU-4（句级）等 Metric Card；
 6. B0 / B1 / v13 三档模型可任选并同屏对比，附指标对比表；
 7. TP（绿）、FP（红）、FN（蓝）错误像素图；
-8. v13 的空间注意力热力图（叠加在 T2 上，8×8 → 上采样）；
+8. v13 的 1/8 尺度空间注意力热力图（32×32 网格，叠加在 T2 上；分位裁剪归一化拉开色阶）；
 9. Previous/Next、Only Correct/Only Failed 案例浏览；
 10. 解码设置面板：beam、长度归一化 α、检测 TTA 可调，默认即报告口径（beam=3 / α=1.0 / TTA=hv / 阈值 0.50），屏上数字与 `results/metrics_improved_v13.json` 可直接对账。
 
 系统直接加载权重并运行网络，不使用预生成 Mask 或 Caption 替代推理；B0 是 64px 模型，面板会按各自 checkpoint 的 `image_size` 预处理。上传模式没有 GT 时不计算指标。
+
+> 热力图口径（2026-12-22 修正）：注意力来自 `DirectionalAttentionFusion` 的残差空间门控 `A=σ(Conv3×3(F))`，可视化取 **1/8 尺度**（`attentions[1]`，256px 输入下 32×32 格）；`attention_heatmap` 使用 2%–98% 分位裁剪归一化并先上采样标量再来上色。60 个 test 样本实测（31 个含变化）：1/8 尺度 GT 内/外均值比 6.27、AUC 0.912；最深 1/32 尺度仅 1.09 / 0.495（等同随机）。核查脚本 `tests/_probe_attention.py`，示例图重导出 `tools/export_attention_examples.py`，证据在 `results/attention_audit/`。此前 `results/attention/` 下图片由旧版 64px `improved_best.pth` 生成且受旧归一化压缩成整片红，已用 v13 重新生成。
 
 > 复现提示：`streamlit` 需单独安装（`pip install "streamlit>=1.32"`）；推理加载权重时关闭了 `pretrained` 初始化，不再联网下载 ImageNet 主干（权重完全来自 checkpoint）。
 

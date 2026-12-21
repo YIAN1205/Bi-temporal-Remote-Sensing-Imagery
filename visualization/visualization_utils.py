@@ -78,16 +78,25 @@ def error_map(image, ground_truth, prediction, alpha=0.55):
     return np.clip(result, 0, 1), {"tp": int(tp.sum()), "fp": int(fp.sum()), "fn": int(fn.sum())}
 
 
-def attention_heatmap(image, attention, alpha=0.5):
+def attention_heatmap(image, attention, alpha=0.5, low=2.0, high=98.0):
+    """把空间注意力图叠加到 T2 上。
+
+    - 注意力是 sigmoid 输出（恒 > 0），不能再用 ``min(initial=0)`` 做 min-max：
+      那等于只除以最大值，高基线样本会被压成整片红。这里改用分位裁剪
+      (low, high)，既把色阶拉满，又避免极少数饱和单元格把其余全压扁。
+    - 先把标量注意力双线性上采样到图像尺寸，再套 colormap，避免插值 RGB 产生色带。
+    """
     base = as_rgb(image)
     attention = np.asarray(attention).squeeze().astype(np.float32)
-    attention -= attention.min(initial=0)
-    attention /= attention.max(initial=0) + 1e-8
-    heat = colormaps["jet"](attention)[..., :3]
-    if heat.shape[:2] != base.shape[:2]:
-        heat = np.asarray(
-            Image.fromarray((heat * 255).astype(np.uint8)).resize(
+    lo, hi = np.percentile(attention, [low, high])
+    attention = np.clip((attention - lo) / (hi - lo + 1e-8), 0.0, 1.0)
+    if attention.shape != base.shape[:2]:
+        attention = np.asarray(
+            Image.fromarray(attention).resize(
                 (base.shape[1], base.shape[0]), Image.Resampling.BILINEAR
-            ), dtype=np.float32
-        ) / 255.0
+            ),
+            dtype=np.float32,
+        )
+        attention = np.clip(attention, 0.0, 1.0)
+    heat = colormaps["jet"](attention)[..., :3]
     return np.clip((1 - alpha) * base + alpha * heat, 0, 1)

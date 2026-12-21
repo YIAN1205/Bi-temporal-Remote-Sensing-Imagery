@@ -985,7 +985,7 @@ def build():
         ["§8.5 IoU / F1 / BLEU-1 / BLEU-4", "6 张 Metric Card（Precision/Recall/F1/IoU/BLEU-1/BLEU-4），实时逐样本计算"],
         ["§8.6 Baseline 与 Improved 对比", "B0 / B1 / v13 三档任选，可同屏显示，并附指标对比表"],
         ["§8.7 TP / FP / FN 与案例筛选", "三色错误图；Only Correct / Only Failed 筛选（test 划分）"],
-        ["§8.8 Attention 可视化", "v13 的空间注意力热力图叠加在 T2 上（8×8 上采样）"],
+        ["§8.8 Attention 可视化", "v13 的 1/8 尺度空间注意力热力图叠加在 T2 上（32×32 网格，2%–98% 分位裁剪归一化）"],
         ["§8.9 批量浏览", "Previous / Next + Sample ID 下拉"],
         ["额外：解码口径可控", "侧栏可调 beam / α / TTA / 阈值，默认即报告口径，屏上数字可与 metrics_improved_v13.json 对账"],
     ], widths=[6.4, 8.8])
@@ -1046,7 +1046,7 @@ def build():
         "CIDEr 与 BLEU 口径自实现：与论文数字不可直接并排，报告中已标注。",
         "描述分支的 mask 引导未在 v13 生效：本文把它作为「已实现但未启用」的负结果记录，而不是有效改进。",
         "数据划分沿用官方随机划分，未按地理场景重组，无法严格排除相邻切片泄漏。",
-        "可视化系统的注意力只有 8×8（256/32），粒度较粗；Gate/Soft-Mask 因未接入而没有热力图可画。",
+        "空间注意力热力图已改用 1/8 尺度（32×32）：60 个 test 样本实测 GT 内外均值比 6.27、AUC 0.912，而原最深 1/32（8×8）仅 1.09 / 0.495；同时修复了旧 min-max 归一化对 sigmoid 输出失效的问题。Gate/Soft-Mask 因未接入，仍没有热力图可画。",
     ):
         bullet(doc, text)
     heading(doc, "13.3 与参考实现的差距", 2)
